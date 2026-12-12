@@ -4,113 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Файл в картинке — локальное шифрование</title>
-  <meta name="description" content="Зашифруйте файл в PNG или спрячьте его в изображении. Всё происходит локально в браузере.">
+  <title>Imaginator — файл в картинке</title>
+  <meta name="description" content="Защитите файл или папку паролем и сохраните в PNG либо извлеките файл из полученного PNG. Обработка выполняется в браузере.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Файл в картинке — на главную">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span>Файл в картинке</span>
-      </a>
-      <span class="local-badge"><span class="badge-dot" aria-hidden="true"></span> Работает без сервера</span>
-    </header>
-
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <div class="intro-copy">
-          <p class="eyebrow">Локальный сейф для файлов</p>
-          <h1 id="page-title">Спрячьте важное<br><em>в обычном PNG.</em></h1>
-          <p class="intro-lead">Выберите файл или папку, задайте пароль и скачайте картинку. Чтобы вернуть данные, откройте эту страницу снова — интернет не нужен.</p>
-          <div class="trust-line"><span class="trust-icon" aria-hidden="true">↗</span><span>Файлы и пароль остаются на вашем устройстве</span></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-grid"></div>
-          <div class="art-file"><span class="art-file-fold"></span><span class="art-file-line"></span><span class="art-file-line short"></span></div>
-          <div class="art-arrow">→</div>
-          <div class="art-picture"><span class="art-sun"></span><span class="art-hill one"></span><span class="art-hill two"></span><span class="art-lock">✦</span></div>
-          <div class="art-caption">зашифровано внутри</div>
-        </div>
-      </section>
-
-      <section class="workspace" aria-labelledby="workspace-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">Ваше действие</p><h2 id="workspace-title">Что сделать с файлом?</h2></div>
-          <span class="step-label">01 / 03</span>
-        </div>
-
-        <div class="mode-tabs" role="tablist" aria-label="Режим работы">
-          <button class="mode-tab" id="tab-hide" type="button" role="tab" aria-controls="panel-hide" aria-selected="false" tabindex="-1" data-mode="hide"><span class="tab-icon" aria-hidden="true">◈</span><span class="tab-copy"><strong>Скрыть в картинке</strong><small>Сохранить вид выбранного изображения</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-          <button class="mode-tab" id="tab-data" type="button" role="tab" aria-controls="panel-data" aria-selected="true" tabindex="0" data-mode="data"><span class="tab-icon" aria-hidden="true">▦</span><span class="tab-copy"><strong>Создать PNG с данными</strong><small>Картинка будет создана автоматически</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-          <button class="mode-tab" id="tab-extract" type="button" role="tab" aria-controls="panel-extract" aria-selected="false" tabindex="-1" data-mode="extract"><span class="tab-icon" aria-hidden="true">↙</span><span class="tab-copy"><strong>Извлечь файл</strong><small>Открыть PNG и вернуть исходный файл</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-        </div>
-
-        <div class="form-card">
+<div class="page-shell">
+<header class="site-header" data-od-id="header">
+ <a class="brand" href="index.html" aria-label="Imaginator — на главную"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Imaginator</a>
+ <div class="header-actions"><span class="local-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Файлы остаются на устройстве</span><button class="help-button" type="button" id="open-guide" data-od-id="open-guide"><span aria-hidden="true">?</span>Как это работает</button></div>
+</header>
+<main id="content">
+ <section class="intro" data-od-id="intro" aria-labelledby="page-title">
+  <div><h1 id="page-title" data-od-id="page-title">Файл в PNG и обратно</h1><p class="intro-lead">Защитите файл или папку паролем и сохраните в PNG. Если у вас уже есть такой PNG, извлеките из него файл.</p></div>
+  <div class="intro-art" aria-hidden="true"><div class="flow-preview"><div class="file-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><small>ФАЙЛ</small></div><span class="flow-arrow" aria-hidden="true">⇄</span><div class="png-symbol" aria-hidden="true"><div class="pixel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>PNG</small></div></div></div>
+ </section>
+ <section class="workspace" data-od-id="workspace" aria-labelledby="workspace-title">
+  <aside class="task-sidebar" aria-label="Выбор задачи">
+   <h2 class="sidebar-heading" id="workspace-title" data-od-id="workspace-title">Выберите задачу</h2>
+   <div class="mode-tabs" role="tablist" aria-orientation="vertical" aria-label="Режим работы">
+    <button class="mode-tab" id="tab-data" data-od-id="mode-create" type="button" role="tab" aria-controls="panel-data" aria-selected="true" tabindex="0" data-mode="data"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8m-8 4h5m-5 4h8"/></svg></span><span class="tab-copy"><strong>Создать PNG с файлом</strong><small>Создать новую картинку для файла или папки</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-tab" id="tab-extract" data-od-id="mode-extract" type="button" role="tab" aria-controls="panel-extract" aria-selected="false" tabindex="-1" data-mode="extract"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14v6h14v-6M12 3v12m-4-4 4 4 4-4"/></svg></span><span class="tab-copy"><strong>Извлечь файл из PNG</strong><small>Открыть полученную картинку по паролю</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-tab" id="tab-hide" data-od-id="mode-hide" type="button" role="tab" aria-controls="panel-hide" aria-selected="false" tabindex="-1" data-mode="hide"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 6-6 4 4 3-3 4 4"/></svg></span><span class="tab-copy"><strong>Скрыть в своей картинке</strong><small>Использовать свою картинку как обложку</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+   </div>
+  </aside>
+  <div class="form-card" data-od-id="active-form">
+    <p class="capability-notice" id="capability-notice" role="status" hidden>Обработка файлов недоступна на этой странице. Откройте автономный HTML в современном браузере.</p>
           <form id="panel-hide" role="tabpanel" aria-labelledby="tab-hide" hidden novalidate>
-            <div class="form-heading"><span class="form-number">01</span><div><h3>Скрыть файл в изображении</h3><p>Внешний вид картинки почти не изменится. Нужен достаточно большой носитель.</p></div></div>
+            <div class="form-heading" data-od-id="form-heading-hide"><div><h3 id="heading-hide" tabindex="-1">Спрятать файл в своей картинке</h3><p>Добавьте файл или папку и картинку-обложку, затем задайте пароль. Внешний вид обложки почти не изменится.</p></div></div>
             <fieldset class="field choice-group source-kind" id="hide-source-kind"><legend>Что зашифровать</legend><div class="choice-options source-options">
-              <label class="choice-option"><input id="hide-source-file" type="radio" name="hide-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
-              <label class="choice-option"><input id="hide-folder-option" type="radio" name="hide-source-kind" value="folder" aria-describedby="hide-source-hint"><span class="choice-face">Папка → ZIP</span></label>
+              <label class="choice-option"><input id="hide-source-file" data-od-id="hide-source-file" type="radio" name="hide-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
+              <label class="choice-option"><input id="hide-folder-option" data-od-id="hide-folder-option" type="radio" name="hide-source-kind" value="folder" aria-describedby="hide-source-hint"><span class="choice-face">Папка → ZIP</span></label>
             </div><p class="field-hint" id="hide-source-hint" hidden>Выбор папки не поддерживается этим браузером.</p></fieldset>
             <div class="field-grid">
-              <div class="field" id="hide-file-field"><label for="hide-file">Файл для шифрования <span class="required">*</span></label><input id="hide-file" name="file" type="file" required aria-describedby="hide-file-hint hide-file-info"><p class="field-hint" id="hide-file-hint">До 10 MB. Подойдёт и пустой файл.</p><p class="file-info" id="hide-file-info"></p></div>
-              <div class="field" id="hide-folder-field" hidden><label for="hide-folder">Папка для шифрования <span class="required">*</span></label><input id="hide-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="hide-folder-hint hide-folder-info"><p class="field-hint" id="hide-folder-hint">Папка будет упакована в ZIP без сжатия. До 10 MB вместе со служебными данными ZIP. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="hide-folder-info"></p></div>
-              <div class="field"><label for="hide-cover">Изображение-носитель <span class="required">*</span></label><input id="hide-cover" name="cover" type="file" accept="image/*" required aria-describedby="hide-cover-hint hide-cover-info"><p class="field-hint" id="hide-cover-hint">PNG, JPEG или другое изображение, которое открывает браузер.</p><p class="file-info" id="hide-cover-info"></p></div>
+              <div class="field" id="hide-file-field"><label for="hide-file">Добавьте файл</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать файл</span><span class="upload-note">или перетащите сюда</span><input id="hide-file" data-od-id="hide-file" name="file" type="file" required aria-describedby="hide-file-hint hide-file-info"></div><p class="field-hint" id="hide-file-hint">Любой формат · до 10 МБ, если хватит вместимости картинки.</p><p class="file-info" id="hide-file-info"></p></div>
+              <div class="field" id="hide-folder-field" hidden><label for="hide-folder">Добавьте папку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать папку</span><span class="upload-note">Папка будет упакована в ZIP</span><input id="hide-folder" data-od-id="hide-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="hide-folder-hint hide-folder-info"></div><p class="field-hint" id="hide-folder-hint">Папка будет упакована в ZIP без сжатия. До 10 МБ вместе со служебными данными ZIP. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="hide-folder-info"></p></div>
+              <div class="field"><label for="hide-cover">Выберите картинку-обложку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать изображение</span><span class="upload-note">или перетащите сюда</span><input id="hide-cover" data-od-id="hide-cover" name="cover" type="file" accept="image/*" required aria-describedby="hide-cover-hint hide-cover-info"></div><p class="field-hint" id="hide-cover-hint">PNG, JPEG или другое изображение, которое открывает браузер.</p><p class="file-info" id="hide-cover-info"></p></div>
             </div>
-            <div class="capacity-box" id="capacity-box"><span class="capacity-symbol" aria-hidden="true">▧</span><span id="capacity-text">Выберите изображение, чтобы узнать его вместимость.</span></div>
-            <div class="field password-field"><label for="hide-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="hide-password" name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="hide-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Зашифровать и создать PNG <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+            <div class="capacity-box" id="capacity-box"><span id="capacity-text">Выберите изображение, чтобы узнать его вместимость.</span></div>
+            <div class="field password-field"><label for="hide-password">Придумайте пароль</label><div class="password-wrap"><input id="hide-password" data-od-id="hide-password" name="password" type="password" placeholder="Пароль для защиты файла" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="hide-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-hide" type="submit">Создать зашифрованный PNG <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result" hidden><span class="result-icon" aria-hidden="true">✓</span><div><strong>PNG готов</strong><p>Скачайте картинку и храните её без редактирования.</p></div><a class="download-link" href="#" download>Скачать PNG <span aria-hidden="true">↓</span></a></div>
           </form>
 
           <form id="panel-data" role="tabpanel" aria-labelledby="tab-data" novalidate>
-            <div class="form-heading"><span class="form-number">02</span><div><h3>Создать картинку с данными</h3><p>Создайте один PNG или разделите файл на несколько картинок.</p></div></div>
+            <div class="form-heading" data-od-id="form-heading-data"><div><h3 id="heading-data" tabindex="-1">Зашифровать файл в PNG</h3><p>Добавьте файл или папку, задайте пароль и скачайте готовый PNG.</p></div></div>
             <fieldset class="field choice-group source-kind" id="data-source-kind"><legend>Что зашифровать</legend><div class="choice-options source-options">
-              <label class="choice-option"><input id="data-source-file" type="radio" name="data-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
-              <label class="choice-option"><input id="data-folder-option" type="radio" name="data-source-kind" value="folder" aria-describedby="data-source-hint"><span class="choice-face">Папка → ZIP</span></label>
+              <label class="choice-option"><input id="data-source-file" data-od-id="data-source-file" type="radio" name="data-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
+              <label class="choice-option"><input id="data-folder-option" data-od-id="data-folder-option" type="radio" name="data-source-kind" value="folder" aria-describedby="data-source-hint"><span class="choice-face">Папка → ZIP</span></label>
             </div><p class="field-hint" id="data-source-hint" hidden>Выбор папки не поддерживается этим браузером.</p></fieldset>
-            <div class="field" id="data-file-field"><label for="data-file">Файл для шифрования <span class="required">*</span></label><input id="data-file" name="file" type="file" required aria-describedby="data-file-hint data-file-info"><p class="field-hint" id="data-file-hint">До 512 MB на файл. До 64 MB исходных данных в одном PNG.</p><p class="file-info" id="data-file-info"></p></div>
-            <div class="field" id="data-folder-field" hidden><label for="data-folder">Папка для шифрования <span class="required">*</span></label><input id="data-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="data-folder-hint data-folder-info"><p class="field-hint" id="data-folder-hint">Папка будет упакована в ZIP без сжатия. До 512 MB вместе со служебными данными ZIP; до 64 MB в одном PNG. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="data-folder-info"></p></div>
-            <fieldset class="field choice-group packing-kind" id="data-split-mode" aria-describedby="data-split-hint"><legend>Способ упаковки</legend><div class="choice-options packing-options">
-              <label class="choice-option"><input id="data-pack-single" type="radio" name="data-split-mode" value="single" checked><span class="choice-face"><strong>Один PNG</strong><span class="choice-description">Весь файл в одной картинке</span></span></label>
-              <label class="choice-option"><input id="data-pack-count" type="radio" name="data-split-mode" value="count"><span class="choice-face"><strong>По количеству частей</strong><span class="choice-description">Задайте, сколько PNG создать</span></span></label>
-              <label class="choice-option"><input id="data-pack-size" type="radio" name="data-split-mode" value="size"><span class="choice-face"><strong>По размеру части</strong><span class="choice-description">Задайте объём данных в PNG</span></span></label>
+            <div class="field" id="data-file-field"><label for="data-file">Добавьте файл</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать файл</span><span class="upload-note">или перетащите сюда</span><input id="data-file" data-od-id="data-file" name="file" type="file" required aria-describedby="data-file-hint data-file-info"></div><p class="field-hint" id="data-file-hint">Любой формат · до 64 МБ в одном PNG. Большой файл можно разделить ниже.</p><p class="file-info" id="data-file-info"></p></div>
+            <div class="field" id="data-folder-field" hidden><label for="data-folder">Добавьте папку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать папку</span><span class="upload-note">Папка будет упакована в ZIP</span><input id="data-folder" data-od-id="data-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="data-folder-hint data-folder-info"></div><p class="field-hint" id="data-folder-hint">Папка будет упакована в ZIP без сжатия. До 512 MB вместе со служебными данными ZIP; до 64 MB в одном PNG. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="data-folder-info"></p></div>
+            <details class="advanced" id="packing-details" data-od-id="packing-details">
+              <summary>Разбивка на несколько PNG <span>До 512 МБ</span></summary>
+              <div class="advanced-content">
+                <fieldset class="field choice-group packing-kind" id="data-split-mode" aria-describedby="data-split-hint"><legend>Способ упаковки</legend><div class="choice-options packing-options">
+              <label class="choice-option"><input id="data-pack-single" data-od-id="data-pack-single" type="radio" name="data-split-mode" value="single" checked><span class="choice-face"><strong>Один PNG</strong><span class="choice-description">Весь файл в одной картинке</span></span></label>
+              <label class="choice-option"><input id="data-pack-count" data-od-id="data-pack-count" type="radio" name="data-split-mode" value="count"><span class="choice-face"><strong>По количеству частей</strong><span class="choice-description">Задайте, сколько PNG создать</span></span></label>
+              <label class="choice-option"><input id="data-pack-size" data-od-id="data-pack-size" type="radio" name="data-split-mode" value="size"><span class="choice-face"><strong>По размеру части</strong><span class="choice-description">Задайте объём данных в PNG</span></span></label>
             </div></fieldset>
             <div class="split-settings">
-              <div class="field" id="data-count-field" hidden><label for="data-part-count">Количество частей</label><input id="data-part-count" type="number" min="1" max="1000" step="1" value="4" disabled aria-describedby="data-split-summary"></div>
-              <div class="field" id="data-size-field" hidden><label for="data-part-size">Размер исходных данных в части</label><div class="part-size-inputs"><input id="data-part-size" type="text" inputmode="decimal" value="10" disabled aria-describedby="data-split-hint data-split-summary"><select id="data-part-unit" aria-label="Единица размера части" disabled><option value="KiB">kB</option><option value="MiB" selected>MB</option></select></div></div>
+              <div class="field" id="data-count-field" hidden><label for="data-part-count">Количество частей</label><input id="data-part-count" data-od-id="data-part-count" type="number" min="1" max="1000" step="1" value="4" disabled aria-describedby="data-split-summary"></div>
+              <div class="field" id="data-size-field" hidden><label for="data-part-size">Размер исходных данных в части</label><div class="part-size-inputs"><input id="data-part-size" data-od-id="data-part-size" type="text" inputmode="decimal" value="10" disabled aria-describedby="data-split-hint data-split-summary"><select id="data-part-unit" data-od-id="data-part-unit" aria-label="Единица размера части" disabled><option value="KiB">kB</option><option value="MiB" selected>MB</option></select></div></div>
             </div>
             <p class="field-hint" id="data-split-hint">Размер относится к исходным данным: готовые PNG будут больше. 1 kB = 1024 байта, 1 MB = 1024 × 1024 байт. Максимум 1000 частей.</p>
             <p class="split-summary" id="data-split-summary" role="status" aria-live="polite">Выберите файл, чтобы увидеть расчёт частей.</p>
-            <div class="field password-field"><label for="data-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="data-password" name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="data-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Зашифровать и создать PNG <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+              </div>
+            </details>
+            <div class="field password-field"><label for="data-password">Придумайте пароль</label><div class="password-wrap"><input id="data-password" data-od-id="data-password" name="password" type="password" placeholder="Пароль для защиты файла" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="data-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-data" type="submit">Создать зашифрованный PNG <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result result-multiple" hidden><div class="result-heading"><span class="result-icon" aria-hidden="true">✓</span><div><strong>PNG готовы</strong><p>Скачайте все части. Для восстановления понадобится полный набор.</p></div></div><ul class="result-list" id="data-results" aria-label="PNG для скачивания"></ul></div>
           </form>
 
           <form id="panel-extract" role="tabpanel" aria-labelledby="tab-extract" hidden novalidate>
-            <div class="form-heading"><span class="form-number">03</span><div><h3>Вернуть исходный файл</h3><p>Выберите все части набора или один прежний PNG и введите пароль.</p></div></div>
-            <div class="field"><label for="extract-image">Зашифрованные PNG <span class="required">*</span></label><input id="extract-image" name="image" type="file" accept="image/png,.png" multiple required aria-describedby="extract-image-hint extract-image-info"><p class="field-hint" id="extract-image-hint">Выберите полный набор в одной операции. Порядок не важен. PNG должны быть оригинальными: без пересохранения или изменения размера.</p><p class="file-info" id="extract-image-info"></p></div>
-            <div class="field password-field"><label for="extract-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="extract-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-controls="extract-password" aria-label="Показать пароль">Показать</button></div></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Извлечь файл <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+            <div class="form-heading" data-od-id="form-heading-extract"><div><h3 id="heading-extract" tabindex="-1">Извлечь файл из PNG</h3><p>Добавьте полученные PNG, введите пароль и скачайте исходный файл.</p></div></div>
+            <div class="field"><label for="extract-image">Добавьте полученные PNG</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать PNG</span><span class="upload-note">или перетащите все части набора</span><input id="extract-image" data-od-id="extract-image" name="image" type="file" accept="image/png,.png" multiple required aria-describedby="extract-image-hint extract-image-info"></div><p class="field-hint" id="extract-image-hint">Выберите полный набор в одной операции. Порядок не важен. PNG должны быть оригинальными: без пересохранения или изменения размера.</p><p class="file-info" id="extract-image-info"></p></div>
+            <div class="field password-field"><label for="extract-password">Введите пароль от файла</label><div class="password-wrap"><input id="extract-password" data-od-id="extract-password" name="password" type="password" placeholder="Пароль от отправителя" autocomplete="current-password" required><button class="password-toggle" type="button" aria-controls="extract-password" aria-label="Показать пароль">Показать</button></div></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-extract" type="submit">Извлечь исходный файл <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result" hidden><span class="result-icon" aria-hidden="true">✓</span><div><strong>Файл восстановлен</strong><p class="result-detail"></p></div><a class="download-link" href="#" download>Скачать файл <span aria-hidden="true">↓</span></a></div>
           </form>
-        </div>
-      </section>
-
-      <aside class="notes" aria-label="Полезно знать"><div><span class="note-number">01</span><h2>Всё остаётся у вас</h2><p>Шифрование и работа с картинкой выполняются в этом браузере. Файлы никуда не отправляются.</p></div><div><span class="note-number">02</span><h2>Берегите оригинал</h2><p>Для извлечения нужен скачанный PNG без обработки редактором или преобразования в JPEG.</p></div><div><span class="note-number">03</span><h2>Не теряйте пароль</h2><p>Приложение его не хранит. Если пароль забыт, восстановить содержимое невозможно.</p></div></aside>
-    </main>
-    <footer class="site-footer">
-      <div class="footer-primary"><span class="footer-brand">Файл в картинке</span><span class="footer-description">Локальное приложение · файлы остаются у вас</span></div>
+  </div>
+ </section>
+ <aside class="privacy-strip" data-od-id="privacy" aria-label="Что важно знать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg><p><strong>Всё происходит в вашем браузере.</strong> Файлы и пароль никуда не отправляются. Сохраните пароль и оригинальный PNG: без них вернуть файл не получится.</p></aside>
+</main>
+<footer class="site-footer" data-od-id="footer">
+  <div class="footer-primary"><strong>Imaginator</strong><span>Файл в картинке</span></div>
       <div class="build-info" aria-label="Версия приложения">
         <time datetime="__BUILD_DATE_ISO__" title="Дата создания HTML">__BUILD_DATE_TEXT__</time>
         <span aria-hidden="true">·</span>
         <code title="__BUILD_COMMIT_TITLE__">__BUILD_COMMIT__</code>
       </div>
       <div class="footer-contact-row"><a class="footer-contact" href="https://t.me/azazaaat" target="_blank" rel="noopener noreferrer" aria-label="Telegram: @azazaaat">@azazaaat</a></div>
-    </footer>
-  </div>
+</footer>
+</div>
+<dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-top"><h2 id="guide-title">Как передать файл</h2><button class="close-guide" type="button" aria-label="Закрыть памятку">×</button></div><ol><li><strong>Создайте PNG с файлом.</strong><br>Выберите файл или папку, придумайте пароль и скачайте все полученные картинки.</li><li><strong>Отправьте PNG как файл.</strong><br>Не отправляйте как фото со сжатием, не редактируйте и не меняйте размер. Пароль передайте отдельно.</li><li><strong>Получатель извлечёт файл здесь.</strong><br>Нужно выбрать «Извлечь файл из PNG», добавить все части и ввести пароль. Для папки восстановится ZIP-архив.</li></ol><p>Интернет для шифрования и извлечения не нужен. Можно сохранить эту HTML-страницу и пользоваться ей на устройстве. Пароль не сохраняется и не восстанавливается.</p><button class="close-guide guide-done" type="button">Понятно</button></dialog>
   <script src="file-parts.js"></script>
   <script src="vault-core.js"></script>
   <script src="image-codec.js"></script>

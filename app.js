@@ -3,10 +3,12 @@
 
   const MAX_FILE_SIZE = 10 * 1024 * 1024;
   const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
-  const modes = ['hide', 'data', 'extract'];
+  const modes = ['data', 'extract', 'hide'];
   const tabs = modes.map((mode) => document.getElementById(`tab-${mode}`));
   const forms = Object.fromEntries(modes.map((mode) => [mode, document.getElementById(`panel-${mode}`)]));
   const downloadUrls = new Map();
+  const uploadDefaults = new Map();
+  const canProcessFiles = availableApis();
   let busy = false;
   let capacityRequest = 0;
 
@@ -94,6 +96,7 @@
     try {
       const file = sourceInfo('data');
       if (!file) { node.textContent = 'Выберите файл или папку, чтобы увидеть расчёт частей.'; return; }
+      if (file.size > FileParts.MAX_PART_SIZE) document.getElementById('packing-details').open = true;
       const options = readSplitOptions(), parts = FileParts.planParts(file.size, options);
       const min = Math.min(...parts.map(p=>p.length)), max = Math.max(...parts.map(p=>p.length));
       const size = min === max ? formatSize(max) : `${formatSize(min)}–${formatSize(max)}`;
@@ -413,10 +416,34 @@
     }
   }
 
+  const guide = document.getElementById('guide-dialog');
+  document.getElementById('open-guide').addEventListener('click', () => guide.showModal());
+  guide.querySelectorAll('.close-guide').forEach(button => button.addEventListener('click', () => guide.close()));
+  guide.addEventListener('click', (event) => {
+    if (event.target !== guide) return;
+    const rect = guide.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) guide.close();
+  });
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateMode(modes[index]));
+    tab.addEventListener('click', (event) => {
+      if (busy) return;
+      const mode = modes[index];
+      activateMode(mode);
+      if (event.detail > 0 && window.matchMedia('(max-width: 740px)').matches) {
+        const heading = document.getElementById(`heading-${mode}`);
+        heading.focus({preventScroll: true});
+        const top = heading.getBoundingClientRect().top + window.scrollY - 18;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top, behavior: reducedMotion ? 'instant' : 'smooth'});
+      }
+    });
     tab.addEventListener('keydown', (event) => {
-      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      const next = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+      const previous = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
+      const step = Number(next) - Number(previous);
       if (step) {
         event.preventDefault();
         activateMode(modes[(index + step + modes.length) % modes.length], true);
@@ -438,8 +465,43 @@
     });
   });
 
+  function paintUpload(input) {
+    const {zone, title, note, startTitle, startNote} = uploadDefaults.get(input);
+    const picked = input.files.length > 0;
+    zone.classList.toggle('picked', picked);
+    title.textContent = picked ? 'Заменить выбранное' : startTitle;
+    note.textContent = picked ? '' : startNote;
+  }
+
   document.querySelectorAll('input[type=file]').forEach((input) => {
+    const zone = input.closest('.dropzone');
+    const title = zone.querySelector('.upload-title');
+    const note = zone.querySelector('.upload-note');
+    uploadDefaults.set(input, {zone, title, note, startTitle: title.textContent, startNote: note.textContent});
+    const canDrop = () => !input.disabled && input.getAttribute('webkitdirectory') === null;
+    zone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (canDrop()) zone.classList.add('dragging');
+    });
+    zone.addEventListener('dragleave', (event) => {
+      if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging');
+    });
+    zone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      zone.classList.remove('dragging');
+      if (!canDrop() || !event.dataTransfer.files.length) return;
+      const files = event.dataTransfer.files;
+      if (input.getAttribute('multiple') === null && files.length > 1) {
+        setStatus(input.closest('form'), 'Выберите один файл. Для нескольких файлов используйте папку.', true);
+        return;
+      }
+      input.files = files;
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+
     input.addEventListener('change', () => {
+      input.removeAttribute('aria-invalid');
+      paintUpload(input);
       const form = input.closest('form');
       clearResult(form);
       setStatus(form, '');
@@ -460,6 +522,7 @@
   });
   document.querySelectorAll('input[type=password]').forEach((input) => {
     input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
       clearResult(input.closest('form'));
       setStatus(input.closest('form'), '');
     });
@@ -487,8 +550,11 @@
       clearResult(forms[mode]);
       setStatus(forms[mode], '');
       for (const kind of ['file', 'folder']) {
-        document.getElementById(`${mode}-${kind}`).value = '';
-        document.getElementById(`${mode}-${kind}-info`).textContent = '';
+        const input = document.getElementById(`${mode}-${kind}`);
+        input.value = '';
+        input.removeAttribute('aria-invalid');
+        paintUpload(input);
+        document.getElementById(`${input.id}-info`).textContent = '';
       }
       syncSourceFields();
       if (mode === 'data') updateSplitPreview();
@@ -497,17 +563,42 @@
   }
   syncSourceFields();
   updateSplitPreview();
+  const missingFileMessage = {
+    'hide-file': 'Выберите файл.',
+    'hide-folder': 'Выберите папку с файлами.',
+    'hide-cover': 'Выберите картинку-обложку.',
+    'data-file': 'Выберите файл.',
+    'data-folder': 'Выберите папку с файлами.',
+    'extract-image': 'Выберите PNG с зашифрованным файлом.'
+  };
+
   modes.forEach((mode) => forms[mode].addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !canProcessFiles) return;
+    const form = forms[mode];
+    const missingFile = Array.from(form.querySelectorAll('input[type=file]'))
+      .find(input => !input.disabled && input.files.length === 0);
+    const password = document.getElementById(`${mode}-password`);
+    const missing = missingFile || (!password.value.trim() ? password : null);
+    if (missing) {
+      clearResult(form);
+      const message = missingFile ? missingFileMessage[missing.id]
+        : mode === 'extract' ? 'Введите пароль от файла.' : 'Придумайте пароль для защиты файла.';
+      setStatus(form, message, true);
+      missing.setAttribute('aria-invalid', 'true');
+      missing.focus();
+      return;
+    }
     setBusy(true);
     try { await perform(mode); }
     finally { setBusy(false); }
   }));
 
-  if (!availableApis()) {
-    document.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
-    setStatus(forms.hide, 'Этот браузер не поддерживает необходимые функции: Web Crypto, File API или Canvas. Откройте страницу в современном браузере.', true);
+  if (!canProcessFiles) {
+    for (const form of Object.values(forms)) {
+      form.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
+    }
+    document.getElementById('capability-notice').hidden = false;
   }
   window.addEventListener('beforeunload', () => downloadUrls.forEach(urls => urls.forEach(url => URL.revokeObjectURL(url))));
 })();
