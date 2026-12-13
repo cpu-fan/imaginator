@@ -416,6 +416,246 @@
     }
   }
 
+  function shimmerStepMs() {
+    return 1750 + Math.random() * 1875;
+  }
+
+  function smoothStep(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  function setupTitleReveal() {
+    const button = document.getElementById('title-reveal');
+    if (!window.requestAnimationFrame) return;
+    const copy = button.querySelector('.title-copy');
+    const canvas = button.querySelector('canvas');
+    const context = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pixels = [];
+    const stepsPerColor = 64;
+    let size, background, palette, frame, timer, shimmer;
+    let progress = 0;
+    let inView = false;
+
+    function edgeDepth(column, row, columns, rows) {
+      const x = Math.min(column, columns - 1 - column);
+      const y = Math.min(row, rows - 1 - row);
+      const radius = 3.5;
+      if (x >= radius || y >= radius) return Math.min(x, y);
+      return radius - Math.hypot(radius - x, radius - y);
+    }
+
+    function layoutPixels() {
+      const bounds = copy.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * scale);
+      canvas.height = Math.round(bounds.height * scale);
+      context.scale(scale, scale);
+      const style = getComputedStyle(copy);
+      size = parseFloat(style.lineHeight) / 8;
+      background = style.getPropertyValue('--bg');
+      const colors = [style.color, style.getPropertyValue('--accent'), style.getPropertyValue('--secondary')];
+      // Cache the transitions between the three theme colors, including the wraparound.
+      palette = colors.flatMap((color, index) => {
+        const next = colors[(index + 1) % colors.length];
+        return Array.from({length: stepsPerColor}, (_, step) => {
+          const phase = step / stepsPerColor;
+          const mix = smoothStep(phase) * 100;
+          return {
+            color: `color-mix(in srgb, ${color}, ${next} ${mix}%)`,
+            // Fade each tile down between colors and back up at the next shade.
+            intensity: .62 + .38 * Math.cos(2 * Math.PI * phase)
+          };
+        });
+      });
+
+      pixels.length = 0;
+      const text = document.createRange();
+      text.selectNodeContents(copy);
+      const lines = Array.from(text.getClientRects());
+      for (const [index, rect] of lines.entries()) {
+        const first = index === 0;
+        const rows = (first ? 9 : 8) + (index === lines.length - 1 ? 2 : 0);
+        const columns = Math.round(rect.width / size) + 4;
+        const left = rect.left - bounds.left + (rect.width - columns * size) / 2;
+        const top = rect.top - bounds.top + rect.height / 2 - (first ? 5 : 4) * size;
+        for (let column = 0; column < columns; column++) {
+          for (let row = 0; row < rows; row++) {
+            const depth = edgeDepth(column, row, columns, rows);
+            if (Math.random() > .2 + depth * .35) continue;
+            const x = left + column * size;
+            const y = top + row * size;
+            const strength = Math.min(1, .52 + depth * .24);
+            const side = (size - 1) * (.5 + strength * .5);
+            const inset = (size - 1 - side) / 2;
+            const tile = new Path2D();
+            if (tile.roundRect) tile.roundRect(x + inset, y + inset, side, side, side * .18);
+            else tile.rect(x + inset, y + inset, side, side);
+            pixels.push({
+              x, y, tile,
+              phase: Math.random() * palette.length,
+              speed: stepsPerColor / shimmerStepMs(),
+              opacity: (.42 + Math.random() * .26) * strength,
+              start: Math.random() * .6
+            });
+          }
+        }
+      }
+      paint(progress);
+    }
+
+    function paint(value) {
+      if (progress !== value) {
+        progress = value;
+        copy.style.setProperty('--title-opacity', smoothStep(value));
+      }
+      if (!context) return;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (value === 1) return;
+      const time = reducedMotion.matches ? 0 : performance.now();
+      for (const pixel of pixels) {
+        const coverage = 1 - smoothStep((value - pixel.start) / .4);
+        if (!coverage) continue;
+        // Reveal the part of the glyph under each tile as that tile dissolves.
+        if (value > 0) {
+          context.fillStyle = background;
+          context.globalAlpha = coverage;
+          context.fillRect(pixel.x, pixel.y, size, size);
+        }
+        const shade = palette[Math.floor(pixel.phase + time * pixel.speed) % palette.length];
+        context.fillStyle = shade.color;
+        context.globalAlpha = pixel.opacity * shade.intensity * coverage;
+        context.fill(pixel.tile);
+      }
+    }
+
+    function syncShimmer() {
+      clearInterval(shimmer);
+      if (!inView || document.hidden || reducedMotion.matches) return;
+      shimmer = setInterval(() => {
+        if (progress === 0) paint(0);
+      }, 50);
+    }
+
+    function clearPeek() {
+      button.classList.remove('is-peeking');
+    }
+
+    function dissolve(show, immediate = false) {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      button.setAttribute('aria-pressed', String(show));
+      const from = progress;
+      const target = show ? 1 : 0;
+      const start = performance.now();
+      const duration = immediate || reducedMotion.matches ? 0 : 850 * Math.abs(target - from);
+      if (!show) {
+        clearPeek();
+        returnIntroCards(duration);
+      }
+      function update() {
+        const fraction = reducedMotion.matches || duration === 0
+          ? 1 : Math.min(1, (performance.now() - start) / duration);
+        paint(from + (target - from) * fraction);
+        if (fraction < 1) frame = requestAnimationFrame(update);
+        else if (show) timer = setTimeout(() => dissolve(false), 1000);
+      }
+      update();
+    }
+
+    if (context) {
+      new ResizeObserver(layoutPixels).observe(copy);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncShimmer();
+      }).observe(button);
+      reducedMotion.addEventListener('change', syncShimmer);
+    }
+    button.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      button.style.setProperty('--peek-center', `${event.offsetX}px ${event.offsetY}px`);
+      button.classList.add('is-peeking');
+    });
+    button.addEventListener('pointerleave', clearPeek);
+    button.addEventListener('pointercancel', clearPeek);
+    window.addEventListener('blur', clearPeek);
+    window.addEventListener('scroll', clearPeek);
+    button.addEventListener('click', () => {
+      dissolve(button.getAttribute('aria-pressed') !== 'true');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) dissolve(false, true);
+      syncShimmer();
+    });
+    if (!document.hidden) timer = setTimeout(() => dissolve(true), 350);
+  }
+
+  const swapButton = document.getElementById('swap-preview');
+  const introCards = [];
+  let initialSwap;
+
+  function returnIntroCards(duration) {
+    clearTimeout(initialSwap);
+    for (const animation of introCards.splice(0)) {
+      if (!duration || !animation.currentTime) {
+        animation.cancel();
+        continue;
+      }
+      // Match the title's closing time, even if it was closed early.
+      animation.playbackRate = -animation.currentTime / duration;
+      animation.play();
+    }
+  }
+
+  function swapPreview(intro = false) {
+    const preview = swapButton.parentElement;
+    const file = preview.querySelector('.file-symbol');
+    const png = preview.querySelector('.png-symbol');
+    if (file.getAnimations().length) return;
+
+    const distance = png.offsetLeft + png.offsetWidth / 2 - file.offsetLeft - file.offsetWidth / 2;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const [card, direction] of [[file, 1], [png, -1]]) {
+      const end = {transform: `translateX(${direction * distance}px) rotate(${direction * 7}deg)`};
+      if (reducedMotion) {
+        card.animate([end, end], {duration: 500});
+        continue;
+      }
+
+      // Opposite halves of an ellipse keep both cards clear of the arrows.
+      const frames = Array.from({length: 17}, (_, i) => {
+        const progress = i / 16;
+        const angle = Math.PI * smoothStep(progress);
+        const lift = Math.sin(angle);
+        const x = direction * distance * (1 - Math.cos(angle)) / 2;
+        const y = -direction * 42 * lift;
+        const tilt = -direction * 7 * Math.cos(angle);
+        return {
+          transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 - .34 * lift})`,
+          offset: intro ? progress : .78 * progress
+        };
+      });
+      if (intro) {
+        introCards.push(card.animate(frames, {duration: 585, fill: 'forwards'}));
+      } else {
+        frames.push(end);
+        card.animate(frames, {duration: 750, iterations: 2, direction: 'alternate'});
+      }
+    }
+  }
+
+  if (swapButton.animate) {
+    initialSwap = setTimeout(() => {
+      if (document.hidden || !swapButton.offsetWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      swapPreview(true);
+    }, 250);
+  }
+  swapButton.addEventListener('click', () => {
+    clearTimeout(initialSwap);
+    swapPreview();
+  });
+
   const guide = document.getElementById('guide-dialog');
   document.getElementById('open-guide').addEventListener('click', () => guide.showModal());
   guide.querySelectorAll('.close-guide').forEach(button => button.addEventListener('click', () => guide.close()));
@@ -601,4 +841,11 @@
     document.getElementById('capability-notice').hidden = false;
   }
   window.addEventListener('beforeunload', () => downloadUrls.forEach(urls => urls.forEach(url => URL.revokeObjectURL(url))));
+
+  for (const tile of document.querySelectorAll('.pixel-grid i')) {
+    const duration = 3 * shimmerStepMs();
+    tile.style.animationDuration = `${duration}ms`;
+    tile.style.animationDelay = `${-Math.random() * duration}ms`;
+  }
+  setupTitleReveal();
 })();

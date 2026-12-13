@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Imaginator — файл в картинке</title>
+  <title>Imaginator</title>
   <meta name="description" content="Защитите файл или папку паролем и сохраните в PNG либо извлеките файл из полученного PNG. Обработка выполняется в браузере.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,8 +16,22 @@
 </header>
 <main id="content">
  <section class="intro" data-od-id="intro" aria-labelledby="page-title">
-  <div><h1 id="page-title" data-od-id="page-title">Файл в PNG и обратно</h1><p class="intro-lead">Защитите файл или папку паролем и сохраните в PNG. Если у вас уже есть такой PNG, извлеките из него файл.</p></div>
-  <div class="intro-art" aria-hidden="true"><div class="flow-preview"><div class="file-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><small>ФАЙЛ</small></div><span class="flow-arrow" aria-hidden="true">⇄</span><div class="png-symbol" aria-hidden="true"><div class="pixel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>PNG</small></div></div></div>
+  <div>
+   <h1 id="page-title" data-od-id="page-title">
+    <button class="title-reveal" id="title-reveal" type="button" aria-pressed="false" aria-description="Нажмите, чтобы показать или скрыть заголовок">
+     <span class="title-copy">Файл в PNG и обратно</span>
+     <canvas aria-hidden="true"></canvas>
+    </button>
+   </h1>
+   <p class="intro-lead">Защитите файл или папку паролем и сохраните в PNG. Если у вас уже есть такой PNG, извлеките из него файл.</p>
+  </div>
+  <div class="intro-art">
+   <div class="flow-preview">
+    <div class="file-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6"/><path d="M9 16h6" stroke="var(--accent)"/></svg><small>ФАЙЛ</small></div>
+    <button id="swap-preview" class="flow-arrow" type="button" aria-label="Ненадолго поменять местами значки файла и PNG">⇄</button>
+    <div class="png-symbol" aria-hidden="true"><div class="pixel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>PNG</small></div>
+   </div>
+  </div>
  </section>
  <section class="workspace" data-od-id="workspace" aria-labelledby="workspace-title">
   <aside class="task-sidebar" aria-label="Выбор задачи">
