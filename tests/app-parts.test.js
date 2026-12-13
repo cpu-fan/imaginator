@@ -90,9 +90,24 @@ test('failed restored Blob is cleared and the next attempt succeeds',async()=>{
  const h=createAppHarness({globals:{Blob:FailingBlob}});await extract(h,pngSet());assert.equal(h.hasResult('extract'),false);assert.equal(h.activeUrls.size,0);assert.equal(h.controlsDisabled(),false);await extract(h,pngSet());assert.equal(h.entries('extract').length,1);h.unload();
 });
 
-for (const globals of [{crypto:null},{File:null}]) test('missing browser API disables all form controls '+Object.keys(globals)[0],()=>{
- const h=createAppHarness({globals});assert.equal(h.controlsDisabled(),true);assert.match(h.status('hide'),/не поддерживает/);
-});
+for (const globals of [{crypto:null},{File:null}]) {
+ test('missing browser API keeps mode selection and help available: '+Object.keys(globals)[0], async () => {
+  const h = createAppHarness({globals});
+  const notice = h.nodes.get('capability-notice');
+  assert.equal(notice.hidden, false);
+  assert.match(notice.textContent, /Обработка файлов недоступна/);
+  assert.equal(h.nodes.get('open-guide').disabled, false);
+  for (const mode of ['data', 'extract', 'hide']) {
+   const tab = h.nodes.get('tab-'+mode);
+   assert.equal(tab.disabled, false);
+   await h.dispatch(tab.id, 'click');
+   assert.equal(tab.getAttribute('aria-selected'), 'true');
+   const form = h.nodes.get('panel-'+mode);
+   assert.equal(form.hidden, false);
+   assert.ok(form.querySelectorAll('input, button, select').every(control => control.disabled));
+  }
+ });
+}
 
 for (const [mode,names] of [['single',['sample.png']],['count',['sample.part-001-of-003.png','sample.part-002-of-003.png','sample.part-003-of-003.png']]]) test('creation automatically downloads complete PNG output '+mode,async()=>{
  const h=createAppHarness();await configured(h);await h.setValue('data-split-mode',mode,'change');await h.submit('data');

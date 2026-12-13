@@ -3,10 +3,12 @@
 
   const MAX_FILE_SIZE = 10 * 1024 * 1024;
   const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
-  const modes = ['hide', 'data', 'extract'];
+  const modes = ['data', 'extract', 'hide'];
   const tabs = modes.map((mode) => document.getElementById(`tab-${mode}`));
   const forms = Object.fromEntries(modes.map((mode) => [mode, document.getElementById(`panel-${mode}`)]));
   const downloadUrls = new Map();
+  const uploadDefaults = new Map();
+  const canProcessFiles = availableApis();
   let busy = false;
   let capacityRequest = 0;
 
@@ -94,6 +96,7 @@
     try {
       const file = sourceInfo('data');
       if (!file) { node.textContent = 'Выберите файл или папку, чтобы увидеть расчёт частей.'; return; }
+      if (file.size > FileParts.MAX_PART_SIZE) document.getElementById('packing-details').open = true;
       const options = readSplitOptions(), parts = FileParts.planParts(file.size, options);
       const min = Math.min(...parts.map(p=>p.length)), max = Math.max(...parts.map(p=>p.length));
       const size = min === max ? formatSize(max) : `${formatSize(min)}–${formatSize(max)}`;
@@ -413,10 +416,274 @@
     }
   }
 
+  function shimmerStepMs() {
+    return 1750 + Math.random() * 1875;
+  }
+
+  function smoothStep(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  function setupTitleReveal() {
+    const button = document.getElementById('title-reveal');
+    if (!window.requestAnimationFrame) return;
+    const copy = button.querySelector('.title-copy');
+    const canvas = button.querySelector('canvas');
+    const context = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pixels = [];
+    const stepsPerColor = 64;
+    let size, background, palette, frame, timer, shimmer;
+    let progress = 0;
+    let inView = false;
+
+    function edgeDepth(column, row, columns, rows) {
+      const x = Math.min(column, columns - 1 - column);
+      const y = Math.min(row, rows - 1 - row);
+      const radius = 3.5;
+      if (x >= radius || y >= radius) return Math.min(x, y);
+      return radius - Math.hypot(radius - x, radius - y);
+    }
+
+    function layoutPixels() {
+      const bounds = copy.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * scale);
+      canvas.height = Math.round(bounds.height * scale);
+      context.scale(scale, scale);
+      const style = getComputedStyle(copy);
+      size = parseFloat(style.lineHeight) / 8;
+      background = style.getPropertyValue('--bg');
+      const colors = [style.color, style.getPropertyValue('--accent'), style.getPropertyValue('--secondary')];
+      // Cache the transitions between the three theme colors, including the wraparound.
+      palette = colors.flatMap((color, index) => {
+        const next = colors[(index + 1) % colors.length];
+        return Array.from({length: stepsPerColor}, (_, step) => {
+          const phase = step / stepsPerColor;
+          const mix = smoothStep(phase) * 100;
+          return {
+            color: `color-mix(in srgb, ${color}, ${next} ${mix}%)`,
+            // Fade each tile down between colors and back up at the next shade.
+            intensity: .62 + .38 * Math.cos(2 * Math.PI * phase)
+          };
+        });
+      });
+
+      pixels.length = 0;
+      const text = document.createRange();
+      text.selectNodeContents(copy);
+      const lines = Array.from(text.getClientRects());
+      for (const [index, rect] of lines.entries()) {
+        const first = index === 0;
+        const rows = (first ? 9 : 8) + (index === lines.length - 1 ? 2 : 0);
+        const columns = Math.round(rect.width / size) + 4;
+        const left = rect.left - bounds.left + (rect.width - columns * size) / 2;
+        const top = rect.top - bounds.top + rect.height / 2 - (first ? 5 : 4) * size;
+        for (let column = 0; column < columns; column++) {
+          for (let row = 0; row < rows; row++) {
+            const depth = edgeDepth(column, row, columns, rows);
+            if (Math.random() > .2 + depth * .35) continue;
+            const x = left + column * size;
+            const y = top + row * size;
+            const strength = Math.min(1, .52 + depth * .24);
+            const side = (size - 1) * (.5 + strength * .5);
+            const inset = (size - 1 - side) / 2;
+            const tile = new Path2D();
+            if (tile.roundRect) tile.roundRect(x + inset, y + inset, side, side, side * .18);
+            else tile.rect(x + inset, y + inset, side, side);
+            pixels.push({
+              x, y, tile,
+              phase: Math.random() * palette.length,
+              speed: stepsPerColor / shimmerStepMs(),
+              opacity: (.42 + Math.random() * .26) * strength,
+              start: Math.random() * .6
+            });
+          }
+        }
+      }
+      paint(progress);
+    }
+
+    function paint(value) {
+      if (progress !== value) {
+        progress = value;
+        copy.style.setProperty('--title-opacity', smoothStep(value));
+      }
+      if (!context) return;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (value === 1) return;
+      const time = reducedMotion.matches ? 0 : performance.now();
+      for (const pixel of pixels) {
+        const coverage = 1 - smoothStep((value - pixel.start) / .4);
+        if (!coverage) continue;
+        // Reveal the part of the glyph under each tile as that tile dissolves.
+        if (value > 0) {
+          context.fillStyle = background;
+          context.globalAlpha = coverage;
+          context.fillRect(pixel.x, pixel.y, size, size);
+        }
+        const shade = palette[Math.floor(pixel.phase + time * pixel.speed) % palette.length];
+        context.fillStyle = shade.color;
+        context.globalAlpha = pixel.opacity * shade.intensity * coverage;
+        context.fill(pixel.tile);
+      }
+    }
+
+    function syncShimmer() {
+      clearInterval(shimmer);
+      if (!inView || document.hidden || reducedMotion.matches) return;
+      shimmer = setInterval(() => {
+        if (progress === 0) paint(0);
+      }, 50);
+    }
+
+    function clearPeek() {
+      button.classList.remove('is-peeking');
+    }
+
+    function dissolve(show, immediate = false) {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      button.setAttribute('aria-pressed', String(show));
+      const from = progress;
+      const target = show ? 1 : 0;
+      const start = performance.now();
+      const duration = immediate || reducedMotion.matches ? 0 : 850 * Math.abs(target - from);
+      if (!show) {
+        clearPeek();
+        returnIntroCards(duration);
+      }
+      function update() {
+        const fraction = reducedMotion.matches || duration === 0
+          ? 1 : Math.min(1, (performance.now() - start) / duration);
+        paint(from + (target - from) * fraction);
+        if (fraction < 1) frame = requestAnimationFrame(update);
+        else if (show) timer = setTimeout(() => dissolve(false), 1000);
+      }
+      update();
+    }
+
+    if (context) {
+      new ResizeObserver(layoutPixels).observe(copy);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncShimmer();
+      }).observe(button);
+      reducedMotion.addEventListener('change', syncShimmer);
+    }
+    button.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      button.style.setProperty('--peek-center', `${event.offsetX}px ${event.offsetY}px`);
+      button.classList.add('is-peeking');
+    });
+    button.addEventListener('pointerleave', clearPeek);
+    button.addEventListener('pointercancel', clearPeek);
+    window.addEventListener('blur', clearPeek);
+    window.addEventListener('scroll', clearPeek);
+    button.addEventListener('click', () => {
+      dissolve(button.getAttribute('aria-pressed') !== 'true');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) dissolve(false, true);
+      syncShimmer();
+    });
+    if (!document.hidden) timer = setTimeout(() => dissolve(true), 350);
+  }
+
+  const swapButton = document.getElementById('swap-preview');
+  const introCards = [];
+  let initialSwap;
+
+  function returnIntroCards(duration) {
+    clearTimeout(initialSwap);
+    for (const animation of introCards.splice(0)) {
+      if (!duration || !animation.currentTime) {
+        animation.cancel();
+        continue;
+      }
+      // Match the title's closing time, even if it was closed early.
+      animation.playbackRate = -animation.currentTime / duration;
+      animation.play();
+    }
+  }
+
+  function swapPreview(intro = false) {
+    const preview = swapButton.parentElement;
+    const file = preview.querySelector('.file-symbol');
+    const png = preview.querySelector('.png-symbol');
+    if (file.getAnimations().length) return;
+
+    const distance = png.offsetLeft + png.offsetWidth / 2 - file.offsetLeft - file.offsetWidth / 2;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const [card, direction] of [[file, 1], [png, -1]]) {
+      const end = {transform: `translateX(${direction * distance}px) rotate(${direction * 7}deg)`};
+      if (reducedMotion) {
+        card.animate([end, end], {duration: 500});
+        continue;
+      }
+
+      // Opposite halves of an ellipse keep both cards clear of the arrows.
+      const frames = Array.from({length: 17}, (_, i) => {
+        const progress = i / 16;
+        const angle = Math.PI * smoothStep(progress);
+        const lift = Math.sin(angle);
+        const x = direction * distance * (1 - Math.cos(angle)) / 2;
+        const y = -direction * 42 * lift;
+        const tilt = -direction * 7 * Math.cos(angle);
+        return {
+          transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 - .34 * lift})`,
+          offset: intro ? progress : .78 * progress
+        };
+      });
+      if (intro) {
+        introCards.push(card.animate(frames, {duration: 585, fill: 'forwards'}));
+      } else {
+        frames.push(end);
+        card.animate(frames, {duration: 750, iterations: 2, direction: 'alternate'});
+      }
+    }
+  }
+
+  if (swapButton.animate) {
+    initialSwap = setTimeout(() => {
+      if (document.hidden || !swapButton.offsetWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      swapPreview(true);
+    }, 250);
+  }
+  swapButton.addEventListener('click', () => {
+    clearTimeout(initialSwap);
+    swapPreview();
+  });
+
+  const guide = document.getElementById('guide-dialog');
+  document.getElementById('open-guide').addEventListener('click', () => guide.showModal());
+  guide.querySelectorAll('.close-guide').forEach(button => button.addEventListener('click', () => guide.close()));
+  guide.addEventListener('click', (event) => {
+    if (event.target !== guide) return;
+    const rect = guide.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) guide.close();
+  });
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateMode(modes[index]));
+    tab.addEventListener('click', (event) => {
+      if (busy) return;
+      const mode = modes[index];
+      activateMode(mode);
+      if (event.detail > 0 && window.matchMedia('(max-width: 740px)').matches) {
+        const heading = document.getElementById(`heading-${mode}`);
+        heading.focus({preventScroll: true});
+        const top = heading.getBoundingClientRect().top + window.scrollY - 18;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top, behavior: reducedMotion ? 'instant' : 'smooth'});
+      }
+    });
     tab.addEventListener('keydown', (event) => {
-      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      const next = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+      const previous = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
+      const step = Number(next) - Number(previous);
       if (step) {
         event.preventDefault();
         activateMode(modes[(index + step + modes.length) % modes.length], true);
@@ -438,8 +705,43 @@
     });
   });
 
+  function paintUpload(input) {
+    const {zone, title, note, startTitle, startNote} = uploadDefaults.get(input);
+    const picked = input.files.length > 0;
+    zone.classList.toggle('picked', picked);
+    title.textContent = picked ? 'Заменить выбранное' : startTitle;
+    note.textContent = picked ? '' : startNote;
+  }
+
   document.querySelectorAll('input[type=file]').forEach((input) => {
+    const zone = input.closest('.dropzone');
+    const title = zone.querySelector('.upload-title');
+    const note = zone.querySelector('.upload-note');
+    uploadDefaults.set(input, {zone, title, note, startTitle: title.textContent, startNote: note.textContent});
+    const canDrop = () => !input.disabled && input.getAttribute('webkitdirectory') === null;
+    zone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (canDrop()) zone.classList.add('dragging');
+    });
+    zone.addEventListener('dragleave', (event) => {
+      if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging');
+    });
+    zone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      zone.classList.remove('dragging');
+      if (!canDrop() || !event.dataTransfer.files.length) return;
+      const files = event.dataTransfer.files;
+      if (input.getAttribute('multiple') === null && files.length > 1) {
+        setStatus(input.closest('form'), 'Выберите один файл. Для нескольких файлов используйте папку.', true);
+        return;
+      }
+      input.files = files;
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+
     input.addEventListener('change', () => {
+      input.removeAttribute('aria-invalid');
+      paintUpload(input);
       const form = input.closest('form');
       clearResult(form);
       setStatus(form, '');
@@ -460,6 +762,7 @@
   });
   document.querySelectorAll('input[type=password]').forEach((input) => {
     input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
       clearResult(input.closest('form'));
       setStatus(input.closest('form'), '');
     });
@@ -487,8 +790,11 @@
       clearResult(forms[mode]);
       setStatus(forms[mode], '');
       for (const kind of ['file', 'folder']) {
-        document.getElementById(`${mode}-${kind}`).value = '';
-        document.getElementById(`${mode}-${kind}-info`).textContent = '';
+        const input = document.getElementById(`${mode}-${kind}`);
+        input.value = '';
+        input.removeAttribute('aria-invalid');
+        paintUpload(input);
+        document.getElementById(`${input.id}-info`).textContent = '';
       }
       syncSourceFields();
       if (mode === 'data') updateSplitPreview();
@@ -497,17 +803,49 @@
   }
   syncSourceFields();
   updateSplitPreview();
+  const missingFileMessage = {
+    'hide-file': 'Выберите файл.',
+    'hide-folder': 'Выберите папку с файлами.',
+    'hide-cover': 'Выберите картинку-обложку.',
+    'data-file': 'Выберите файл.',
+    'data-folder': 'Выберите папку с файлами.',
+    'extract-image': 'Выберите PNG с зашифрованным файлом.'
+  };
+
   modes.forEach((mode) => forms[mode].addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !canProcessFiles) return;
+    const form = forms[mode];
+    const missingFile = Array.from(form.querySelectorAll('input[type=file]'))
+      .find(input => !input.disabled && input.files.length === 0);
+    const password = document.getElementById(`${mode}-password`);
+    const missing = missingFile || (!password.value.trim() ? password : null);
+    if (missing) {
+      clearResult(form);
+      const message = missingFile ? missingFileMessage[missing.id]
+        : mode === 'extract' ? 'Введите пароль от файла.' : 'Придумайте пароль для защиты файла.';
+      setStatus(form, message, true);
+      missing.setAttribute('aria-invalid', 'true');
+      missing.focus();
+      return;
+    }
     setBusy(true);
     try { await perform(mode); }
     finally { setBusy(false); }
   }));
 
-  if (!availableApis()) {
-    document.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
-    setStatus(forms.hide, 'Этот браузер не поддерживает необходимые функции: Web Crypto, File API или Canvas. Откройте страницу в современном браузере.', true);
+  if (!canProcessFiles) {
+    for (const form of Object.values(forms)) {
+      form.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
+    }
+    document.getElementById('capability-notice').hidden = false;
   }
   window.addEventListener('beforeunload', () => downloadUrls.forEach(urls => urls.forEach(url => URL.revokeObjectURL(url))));
+
+  for (const tile of document.querySelectorAll('.pixel-grid i')) {
+    const duration = 3 * shimmerStepMs();
+    tile.style.animationDuration = `${duration}ms`;
+    tile.style.animationDelay = `${-Math.random() * duration}ms`;
+  }
+  setupTitleReveal();
 })();
