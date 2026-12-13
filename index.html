@@ -4,157 +4,1171 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Файл в картинке — локальное шифрование</title>
-  <meta name="description" content="Зашифруйте файл в PNG или спрячьте его в изображении. Всё происходит локально в браузере.">
+  <title>Imaginator</title>
+  <meta name="description" content="Защитите файл или папку паролем и сохраните в PNG либо извлеките файл из полученного PNG. Обработка выполняется в браузере.">
   <style>
-:root{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1a2522;background:#f5f7f2;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit}.page-shell{max-width:1280px;margin:auto;padding:0 clamp(20px,4.5vw,72px)}.site-header,.site-footer{display:flex;justify-content:space-between;align-items:center}.site-header{height:100px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.04em;font-size:20px}.brand-mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-9deg)}.brand-mark span{width:9px;height:9px;background:#22543f;border-radius:2px}.brand-mark span:nth-child(2){background:#a9d9ae}.brand-mark span:nth-child(3){background:#94b9a0}.local-badge{display:flex;gap:9px;align-items:center;border:1px solid #d9e4d9;background:#edf4ec;border-radius:50px;padding:9px 15px;color:#32664e;font-size:12px;font-weight:750;letter-spacing:.03em}.badge-dot{width:7px;height:7px;background:#59ae70;border-radius:50%;box-shadow:0 0 0 4px #d9eadc}.intro{display:grid;grid-template-columns:1.08fr .92fr;min-height:452px;align-items:center;gap:50px;padding:38px 0 55px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:850;color:#4d8065;margin:0 0 19px}.intro h1{font-size:clamp(43px,5.2vw,72px);line-height:1.06;letter-spacing:-.075em;margin:0;color:#182820;font-weight:800}.intro h1 em{font-style:normal;color:#39785a}.intro-lead{font-size:17px;line-height:1.65;color:#63746b;max-width:530px;margin:25px 0 28px}.trust-line{display:flex;align-items:center;gap:10px;color:#3c5e4a;font-size:13px;font-weight:650}.trust-icon{display:grid;place-items:center;border:1px solid #b8d6c1;border-radius:50%;width:24px;height:24px;font-size:15px}.hero-art{height:365px;position:relative;border-radius:24px;background:#dfece1;overflow:hidden;border:1px solid #d6e6d9;box-shadow:0 25px 55px #2c5e3f12}.art-grid{position:absolute;inset:0;background-image:linear-gradient(#fff7 1px,transparent 1px),linear-gradient(90deg,#fff7 1px,transparent 1px);background-size:27px 27px;mask-image:radial-gradient(circle at center,#000,transparent 78%)}.art-file,.art-picture{position:absolute;top:91px;box-shadow:0 20px 30px #3767472e}.art-file{left:12%;width:113px;height:145px;border-radius:12px;background:#fff;transform:rotate(-10deg);padding:52px 20px 0}.art-file-fold{position:absolute;right:0;top:0;border-left:28px solid #d5e4dc;border-bottom:28px solid transparent}.art-file-line{display:block;height:7px;background:#b9d5bf;border-radius:10px;margin-bottom:12px}.art-file-line.short{width:67%}.art-arrow{position:absolute;top:142px;left:46%;font-size:37px;color:#4d8a65;font-weight:300}.art-picture{right:11%;width:158px;height:154px;background:#f6fbf6;border:9px solid #fff;border-radius:17px;overflow:hidden;transform:rotate(9deg)}.art-sun{position:absolute;top:19px;right:20px;width:23px;height:23px;border-radius:50%;background:#e8c98a}.art-hill{position:absolute;width:165px;height:95px;border-radius:50% 50% 0 0;bottom:-29px;left:-39px;background:#9ec9aa;transform:rotate(-22deg)}.art-hill.two{left:48px;bottom:-35px;background:#69a783;transform:rotate(26deg)}.art-lock{position:absolute;left:57px;top:49px;color:white;font-size:34px;text-shadow:0 2px 12px #417351}.art-caption{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#648776;background:#f4faf2;border:1px solid #d2e3d2;border-radius:100px;padding:9px 15px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800}.workspace{padding:25px 0 0}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 24px}.section-heading .eyebrow{margin-bottom:8px}.section-heading h2{font-size:32px;letter-spacing:-.055em;margin:0}.step-label{font-size:12px;font-weight:800;color:#84958a;letter-spacing:.1em;padding-bottom:5px}.mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.mode-tab{appearance:none;text-align:left;display:flex;align-items:flex-start;gap:14px;position:relative;border:1px solid #dce7dc;background:#fff;border-radius:17px;min-height:112px;padding:19px 17px;box-shadow:0 7px 20px #23442d08;transition:transform .18s,border-color .18s,background .18s}.mode-tab:hover{transform:translateY(-2px);border-color:#98b99d}.mode-tab[aria-selected=true]{border-color:#367456;background:#eef5ed;box-shadow:inset 0 0 0 1px #367456}.tab-icon{display:grid;place-items:center;flex:none;background:#e3eee5;color:#367456;border-radius:10px;width:34px;height:34px;font-size:20px}.mode-tab[aria-selected=true] .tab-icon{background:#377657;color:#fff}.tab-copy{display:grid;gap:6px;padding-top:2px}.tab-copy strong{font-size:14px;line-height:1.3}.tab-copy small{font-size:12px;line-height:1.4;color:#74847b}.tab-arrow{position:absolute;right:15px;bottom:14px;color:#779781;font-size:16px}.form-card{background:#fff;border:1px solid #e0e9df;border-radius:23px;padding:clamp(24px,3.8vw,48px);box-shadow:0 18px 55px #2c4a2d0c}.form-card form[hidden]{display:none}.form-heading{display:flex;gap:17px;align-items:flex-start;margin-bottom:33px}.form-number{border:1px solid #d5e6d8;color:#397555;background:#ecf5ed;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:850}.form-heading h3{font-size:25px;letter-spacing:-.045em;margin:0 0 6px}.form-heading p{color:#7a8a7f;margin:0;font-size:14px;line-height:1.5}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.field{margin-bottom:24px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:10px}.required{color:#c2765c}.field input[type=file]{width:100%;border:1px dashed #adc9b3;border-radius:11px;background:#f7faf6;padding:14px;color:#4a6954;font-size:13px;min-height:61px}.field input[type=file]::file-selector-button{border:1px solid #c5d9c7;border-radius:6px;background:white;color:#2c6347;font-weight:750;padding:8px 11px;margin-right:10px;cursor:pointer}.field-hint,.file-info{font-size:12px;line-height:1.5;margin:7px 0 0;color:#849188}.file-info:not(:empty){color:#377456;font-weight:700}.capacity-box{display:flex;align-items:center;gap:12px;background:#eff6ef;color:#4a7355;border:1px solid #dcebdd;border-radius:11px;padding:14px 17px;margin:0 0 25px;font-size:13px;line-height:1.45}.capacity-box.is-error{background:#fff4f0;border-color:#f1d5ca;color:#a4523c}.capacity-symbol{font-size:19px}.password-field{max-width:510px}.password-wrap{position:relative}.password-wrap input{width:100%;height:48px;border:1px solid #cddbd0;border-radius:9px;padding:10px 100px 10px 13px;color:#1d3225;background:#fff}.password-toggle{position:absolute;right:6px;top:6px;height:36px;border:0;background:transparent;color:#326c4e;font-size:12px;font-weight:800;padding:0 10px;border-radius:5px}.password-toggle:hover{background:#eef5ed}.form-actions{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin-top:33px;padding-top:25px;border-top:1px solid #e7eee7}.primary-button{border:0;background:#285d43;color:white;border-radius:9px;padding:15px 19px;font-weight:750;font-size:13px;min-height:48px;display:inline-flex;align-items:center;gap:30px;justify-content:space-between;box-shadow:0 7px 15px #285d4324}.primary-button:hover{background:#1b4f36}.primary-button:disabled{opacity:.6;cursor:wait}.form-status{margin:0;font-size:13px;line-height:1.5;color:#516b57}.form-status.is-error{color:#a14835;font-weight:700}.result{display:flex;align-items:center;gap:15px;border:1px solid #c9e5cf;background:#f0f8f0;border-radius:12px;padding:17px;margin-top:22px}.result[hidden]{display:none}.result-icon{display:grid;place-items:center;background:#39805c;color:white;border-radius:50%;width:29px;height:29px;flex:none;font-weight:800}.result strong{font-size:14px}.result p{margin:4px 0 0;font-size:12px;color:#6c8573;line-height:1.4}.download-link{margin-left:auto;white-space:nowrap;background:white;border:1px solid #bcd8c3;color:#285f43;text-decoration:none;font-size:12px;font-weight:800;padding:11px 14px;border-radius:8px}.download-link:hover{background:#e3f1e5}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:42px;padding:68px 0 55px}.notes>div{border-top:1px solid #cedbd0;padding-top:18px}.note-number{font-size:11px;color:#43845e;font-weight:850}.notes h2{font-size:15px;margin:15px 0 8px}.notes p{font-size:13px;line-height:1.55;color:#75857b;margin:0}.site-footer{border-top:1px solid #dce7dc;min-height:80px;color:#86958a;font-size:12px}.site-footer .footer-brand{font-weight:800;color:#4c6655}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #87cda1;outline-offset:3px}@media(max-width:880px){.intro{grid-template-columns:1fr;gap:20px;padding-top:20px}.hero-art{height:260px}.art-file,.art-picture{top:45px}.art-arrow{top:96px}.mode-tabs{grid-template-columns:1fr}.mode-tab{min-height:72px}.tab-arrow{bottom:auto;top:26px}.field-grid{grid-template-columns:1fr;gap:0}.notes{gap:20px}}@media(max-width:580px){.page-shell{padding:0 17px}.site-header{height:75px}.brand{font-size:16px}.local-badge{font-size:0;padding:10px}.badge-dot{margin:0}.intro{padding:17px 0 40px}.intro h1{font-size:46px}.intro-lead{font-size:15px}.hero-art{height:210px}.art-file{left:9%;top:35px;transform:scale(.75) rotate(-10deg);transform-origin:top left}.art-picture{right:6%;top:32px;transform:scale(.78) rotate(9deg);transform-origin:top right}.art-arrow{top:83px;left:45%;font-size:28px}.art-caption{bottom:20px}.section-heading h2{font-size:27px}.form-card{padding:23px 18px}.form-heading h3{font-size:22px}.form-actions{align-items:stretch}.primary-button{width:100%}.result{align-items:flex-start;flex-wrap:wrap}.download-link{margin:4px 0 0 43px}.notes{grid-template-columns:1fr;padding:45px 0;gap:25px}.site-footer{gap:10px}}
+:root {
+  --bg: oklch(98% 0.004 240);
+  --surface: oklch(100% 0 0);
+  --fg: oklch(24% 0.018 240);
+  --muted: oklch(49% 0.015 240);
+  --border: oklch(89% 0.006 240);
+  --accent: oklch(48% 0.095 170);
+  --success: oklch(45% 0.09 165);
+  --danger: oklch(48% 0.15 28);
+  --secondary: oklch(48% 0.06 245);
+  --accent-soft: color-mix(in oklch, var(--accent) 8%, var(--surface));
+  --fg-soft: color-mix(in oklch, var(--fg) 4%, var(--surface));
+  --font-display: 'Charter', 'Iowan Old Style', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --fs-body: 15px;
+}
 
-.split-settings{display:grid;grid-template-columns:1fr 1fr;gap:22px}.split-settings [hidden]{display:none!important}.split-settings select,.split-settings input{width:100%;min-width:0;height:48px;padding:10px 13px;border:1px solid #cddbd0;border-radius:9px;color:#1d3225;background:#fff;font:inherit;font-size:14px}.part-size-inputs{display:grid;grid-template-columns:1fr 90px;gap:10px}.split-summary{margin:14px 0 24px;padding:13px 16px;border:1px solid #dcebdd;border-radius:9px;background:#f5faf4;color:#426c4e;font-size:13px;line-height:1.6}.split-summary.is-error{color:#a14835;background:#fff4f0;border-color:#f1d5ca}.result-multiple{display:block}.result-multiple[hidden]{display:none}.result-heading{display:flex;gap:15px;align-items:center}.result-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;max-height:420px;overflow:auto}.result-list li{display:flex;align-items:center;gap:12px;border-top:1px solid #d4e6d7;padding-top:12px}.result-file{min-width:0;flex:1}.result-file strong{display:block;overflow-wrap:anywhere;font-size:13px}.result-list .download-link{flex:none}.split-settings :disabled{opacity:.6}select:focus-visible{outline:3px solid #87cda1;outline-offset:3px}@media(max-width:580px){.split-settings{grid-template-columns:1fr;gap:0}.result-list li{align-items:flex-start;flex-direction:column}.result-list .download-link{margin:0}}
 
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+p { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
 
-.field[hidden]{display:none!important}
-.split-settings select{appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23426c4e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
+[hidden] { display: none!important; }
 
-.choice-group{border:0;padding:0;min-inline-size:0;margin:0 0 24px}
-.choice-group legend{padding:0;margin-bottom:10px;font-size:13px;font-weight:750}
-.choice-options{display:grid;gap:12px}
-.choice-group .choice-option{position:relative;display:block;min-width:0;margin:0;cursor:pointer}
-.choice-option input{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.choice-face{display:flex;align-items:center;justify-content:center;min-height:44px;padding:11px 15px;border:1px solid #dce7dc;border-radius:9px;background:#fff;color:#4a6954;transition:background .15s,border-color .15s;box-sizing:border-box}
-.choice-option:hover .choice-face{border-color:#98b99d;background:#f7faf6}
-.choice-option input:checked+.choice-face{border-color:#367456;background:#eef5ed;color:#285d43;box-shadow:inset 0 0 0 1px #367456}
-.choice-option input:focus-visible+.choice-face{outline:3px solid #87cda1;outline-offset:3px}
-.choice-option input:disabled+.choice-face{opacity:.5;cursor:not-allowed}
-.source-kind{max-width:320px}
-.source-options{grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #dce7dc;border-radius:12px;background:#f5f8f3}
-.source-options .choice-face{border-color:transparent;background:transparent;font-size:13px;font-weight:750}
-.source-options .choice-option input:checked+.choice-face{box-shadow:0 2px 5px #23442d0b}
-.packing-options{grid-template-columns:repeat(3,minmax(0,1fr))}
-.packing-options .choice-face{display:grid;align-content:start;justify-content:stretch;gap:8px;min-height:104px;height:100%;padding:17px 16px;border-radius:12px}
-.packing-options strong{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.4}
-.packing-options strong::before{content:"";display:block;flex:none;width:14px;height:14px;box-sizing:border-box;border:1.5px solid #b1c5b4;border-radius:50%}
-.packing-options input:checked+.choice-face strong::before{border-color:#367456;background:#367456;box-shadow:inset 0 0 0 3px #eef5ed}
-.choice-description{padding-left:23px;font-size:12px;font-weight:400;line-height:1.5;color:#74847b}
-.split-settings{display:block;max-width:510px}
-@media(max-width:680px){.packing-options{grid-template-columns:1fr;gap:8px}.packing-options .choice-face{min-height:0;padding:13px 15px;gap:4px}}
+button,input,select,summary { font-family: var(--font-body); }
 
-.site-footer{display:block;padding:0 0 24px;min-height:0}
-.footer-primary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:80px}
-.footer-brand{flex:none;white-space:nowrap}
-.footer-description{text-align:right;line-height:1.5}
-.build-info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:11px;line-height:1.6;color:#63746b}
-.build-info time,.build-info code{white-space:nowrap}
-.build-info code{font:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.footer-contact-row{margin-top:8px;text-align:center}
-.footer-contact{white-space:nowrap;color:#326c4e;text-decoration:none;font-size:12px;font-weight:750;line-height:1.6}
-.footer-contact:hover{text-decoration:underline;text-underline-offset:3px;color:#1b4f36}
-@media(max-width:580px){.footer-primary{gap:10px}}
+button,label,summary { -webkit-tap-highlight-color: transparent; }
+
+button,a,summary { touch-action: manipulation; }
+
+button:disabled { cursor: wait; opacity: .55; }
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+button { letter-spacing: .02em; }
+
+h1,h2,h3 { font-family: var(--font-display); font-weight: 400; }
+
+p,h1,h2,h3 { margin-top: 0; }
+
+strong { font-weight: 600; }
+
+.page-shell {
+  max-width: 1200px;
+  padding: 0 36px;
+  margin: auto;
+}
+
+.site-header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(3,5px);
+  gap: 3px;
+  transform: rotate(-5deg);
+  padding: 6px;
+}
+
+.brand-mark i {
+  width: 5px;
+  height: 5px;
+  background: var(--fg);
+  border-radius: 1px;
+}
+
+.brand-mark i:nth-child(3),.brand-mark i:nth-child(7) { opacity: .3; }
+
+.brand-mark i:nth-child(5) { background: var(--accent); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.local-badge {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.local-badge svg { width: 15px; height: 15px; }
+
+.help-button {
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: 13px;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.help-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.help-button span {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  margin-right: 6px;
+  font-size: 12px;
+}
+
+.intro {
+  padding: 30px 0 26px;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 36px;
+  align-items: center;
+}
+
+.intro h1 {
+  max-width: 28ch;
+  font-size: clamp(34px,4.2vw,52px);
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+.title-reveal {
+  --pad-x: .32em;
+  --pad-y: .29em;
+  position: relative;
+  display: block;
+  max-width: calc(100% + 2 * var(--pad-x));
+  margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x));
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-wrap: balance;
+  user-select: none;
+}
+
+.title-copy {
+  display: block;
+  padding: var(--pad-y) var(--pad-x);
+  opacity: var(--title-opacity, 0);
+  pointer-events: none;
+}
+
+.title-reveal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .title-reveal.is-peeking {
+    --peek-area: circle .95em at var(--peek-center);
+    --peek-core: 35%;
+  }
+
+  .title-reveal.is-peeking .title-copy {
+    opacity: 1;
+    mask-image: radial-gradient(var(--peek-area), black var(--peek-core), rgb(0 0 0 / var(--title-opacity, 0)) 100%);
+  }
+
+  .title-reveal.is-peeking canvas {
+    mask-image: radial-gradient(var(--peek-area), transparent var(--peek-core), black 100%);
+  }
+}
+
+.intro-lead {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 15px;
+  margin: 16px 0 0;
+  line-height: 1.6;
+}
+
+.flow-preview {
+  display: grid;
+  grid-template-columns: 76px 44px 76px;
+  place-items: center;
+  gap: 4px;
+  justify-content: end;
+  padding-right: 8px;
+}
+
+.file-symbol {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  width: 64px;
+  height: 80px;
+  border-radius: 6px 14px 6px 6px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  transform: rotate(-7deg);
+}
+
+.file-symbol svg {
+  width: 25px;
+  height: 25px;
+  color: var(--secondary);
+}
+
+.file-symbol small,.png-symbol small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.flow-arrow {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.flow-arrow:hover, .flow-arrow:focus-visible {
+  color: var(--accent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent) 12px, transparent 13px);
+}
+
+.flow-arrow:focus-visible { outline-offset: -10px; }
+
+.file-symbol, .png-symbol { pointer-events: none; }
+
+.png-symbol {
+  width: 76px;
+  height: 88px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 7px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  transform: rotate(7deg);
+}
+
+.pixel-grid {
+  width: 48px;
+  height: 40px;
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 2px;
+}
+
+.pixel-grid i {
+  background-color: var(--fg);
+  opacity: .82;
+  animation: png-shimmer 8s ease-in-out infinite;
+}
+
+.pixel-grid i:nth-child(3n) { opacity: .25; }
+.pixel-grid i:nth-child(5n) { background-color: var(--secondary); opacity: .65; }
+.pixel-grid i:nth-child(4n+2) { background-color: var(--accent); }
+
+@keyframes png-shimmer {
+  0%, 100% { background-color: var(--fg); opacity: .85; }
+  16%, 50%, 84% { opacity: .25; }
+  33% { background-color: var(--accent); opacity: .78; }
+  67% { background-color: var(--secondary); opacity: .76; }
+}
+
+.workspace {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 290px minmax(0,1fr);
+  margin-bottom: 28px;
+}
+
+.task-sidebar {
+  background: var(--bg);
+  border-radius: 15px 0 0 15px;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-heading {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 12px 13px;
+}
+
+.mode-tabs { display: grid; gap: 7px; }
+
+.mode-tab {
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr) 12px;
+  gap: 9px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface);
+  min-height: 76px;
+  padding: 15px 11px;
+  color: var(--fg);
+  width: 100%;
+  align-items: start;
+  letter-spacing: 0;
+  position: relative;
+}
+
+.mode-tab:hover { border-color: var(--muted); }
+
+.mode-tab[aria-selected=true] {
+  border-color: var(--muted);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.tab-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--fg-soft);
+  margin-top: 1px;
+}
+
+.tab-icon svg { width: 18px; height: 18px; }
+
+.tab-copy strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 5px;
+  letter-spacing: 0;
+}
+
+.tab-copy small {
+  font-size: 13px;
+  line-height: 1.5;
+  display: block;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+.tab-arrow {
+  font-size: 15px;
+  padding-top: 2px;
+  opacity: 0;
+}
+
+.mode-tab[aria-selected=true] .tab-arrow { opacity: 1; }
+
+.form-card {
+  padding: 30px 36px 27px;
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+
+.form-heading { margin: 0 0 24px; }
+
+.form-heading h3 {
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+}
+
+.form-heading p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.field {
+  display: block;
+  margin: 0 0 21px;
+  min-width: 0;
+}
+
+.field>label,.choice-group legend {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 9px;
+  letter-spacing: .01em;
+}
+
+.choice-group {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.source-kind { margin-bottom: 18px; }
+
+.source-kind legend { margin-bottom: 7px; }
+
+.source-options {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--fg-soft);
+  border-radius: 7px;
+}
+
+.choice-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  margin: 0!important;
+}
+
+.choice-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.choice-face {
+  display: block;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.choice-option input:checked+.choice-face {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+.choice-option input:focus-visible+.choice-face { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.choice-option input:disabled+.choice-face { opacity: .4; cursor: not-allowed; }
+
+.dropzone {
+  position: relative;
+  min-height: 124px;
+  border: 1px dashed color-mix(in oklch,var(--fg) 34%,var(--surface));
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  transition: background .15s,border-color .15s;
+}
+
+.dropzone svg {
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.dropzone input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.dropzone:hover,.dropzone.dragging { background: var(--fg-soft); border-color: var(--fg); }
+
+.dropzone:focus-within { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.upload-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  pointer-events: none;
+}
+
+.upload-note {
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  text-align: center;
+}
+
+.dropzone.picked { border-style: solid; }
+
+.dropzone.picked .upload-title { text-decoration: none; }
+
+.field-hint,.file-info {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 65ch;
+  letter-spacing: .01em;
+}
+
+.file-info:empty { display: none; }
+
+.file-info:not(:empty) { color: var(--fg); overflow-wrap: anywhere; }
+
+.advanced {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 2px 0 23px;
+}
+
+.advanced summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+  padding: 7px 0;
+}
+
+.advanced summary::-webkit-details-marker { display: none; }
+
+.advanced summary::before {
+  content: '+';
+  font-size: 18px;
+  color: var(--muted);
+  font-weight: 400;
+  width: 18px;
+  flex: none;
+}
+
+.advanced[open] summary::before { content: '−'; }
+
+.advanced summary>span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.advanced-content { padding: 10px 0 6px; }
+
+.packing-options {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.packing-options .choice-face {
+  height: 100%;
+  border-color: var(--border);
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.packing-options input:checked+.choice-face { border-color: var(--fg); background: var(--fg-soft); }
+
+.packing-options strong { font-size: 12px; display: block; }
+
+.choice-description {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.split-settings { max-width: 360px; }
+
+.part-size-inputs {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 90px;
+  gap: 8px;
+}
+
+.split-settings input,.split-settings select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 0 12px;
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.split-summary {
+  font-size: 12px;
+  line-height: 1.6;
+  background: var(--bg);
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.password-wrap {
+  display: flex;
+  border: 1px solid color-mix(in oklch,var(--fg) 27%,var(--surface));
+  border-radius: 7px;
+  min-height: 46px;
+}
+
+.password-wrap:focus-within { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.password-wrap input {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  padding: 10px 13px;
+  border: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 14px;
+  border-radius: 7px 0 0 7px;
+  outline: 0;
+}
+
+.password-wrap input::placeholder { color: var(--muted); font-size: 13px; }
+
+.password-toggle {
+  border: 0;
+  border-radius: 0 7px 7px 0;
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 13px;
+  min-width: 82px;
+  min-height: 44px;
+}
+
+.password-toggle:hover { background: var(--bg); color: var(--fg); }
+
+.form-actions {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.primary-button {
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--surface);
+  min-height: 46px;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  line-height: 1.5;
+}
+
+.primary-button:hover { background: oklch(41% .095 170); }
+
+.primary-button:active { transform: translateY(1px); }
+
+.form-status {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
+.form-status:empty { display: none; }
+
+.form-status.is-error,.split-summary.is-error { color: var(--danger); }
+
+.form-status.is-error {
+  background: color-mix(in oklch,var(--danger) 6%,var(--surface));
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.capacity-box {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.capacity-box.is-error { color: var(--danger); }
+
+.result {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 17px;
+  margin-top: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.result-icon { color: var(--success); font-size: 20px; }
+
+.result strong { font-size: 14px; }
+
+.result p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.download-link {
+  display: inline-block;
+  border: 1px solid var(--fg);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 44px;
+  line-height: 1.5;
+}
+
+.download-link:hover { background: var(--fg-soft); }
+
+.result-multiple { display: block; }
+
+.result-heading { display: flex; gap: 12px; }
+
+.result-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-height: 380px;
+  overflow: auto;
+}
+
+.result-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.result-file { min-width: 0; }
+
+.result-file strong { font-size: 12px; overflow-wrap: anywhere; }
+
+.result-list .download-link { flex: none; }
+
+.privacy-strip {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  max-width: 780px;
+  margin: 0 auto 34px;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.privacy-strip svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.privacy-strip p {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.privacy-strip strong { color: var(--fg); font-weight: 500; }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 10px 0 18px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.site-footer a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-dialog {
+  width: min(540px,calc(100% - 32px));
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 24px 100px color-mix(in oklch,var(--fg) 18%,transparent);
+}
+
+.guide-dialog::backdrop { background: color-mix(in oklch,var(--fg) 30%,transparent); backdrop-filter: blur(3px); }
+
+.dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dialog-top h2 { font-size: 28px; margin: 0; }
+
+.close-guide {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  flex: none;
+}
+
+.guide-dialog ol {
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.guide-dialog li { padding: 0 0 16px 5px; }
+
+.guide-dialog p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media(min-width:1600px) {
+  .page-shell { max-width: 1320px; }
+  .intro { padding-top: 38px; padding-bottom: 30px; }
+  .workspace { grid-template-columns: 310px minmax(0,1fr); }
+  .form-card { padding: 34px 46px; }
+  .dropzone { min-height: 144px; }
+}
+
+@media(max-width:1024px) {
+  .page-shell { padding: 0 28px; }
+  .workspace { grid-template-columns: 250px minmax(0,1fr); }
+  .form-card { padding: 26px; }
+  .task-sidebar { padding: 23px 12px; }
+  .mode-tab {
+    grid-template-columns: 26px minmax(0,1fr);
+    gap: 8px;
+    padding: 13px 10px;
+  }
+  .tab-icon { width: 26px; height: 26px; }
+  .tab-arrow { display: none; }
+  .tab-copy strong { font-size: 13px; }
+  .intro { grid-template-columns: 1fr 220px; }
+  .flow-preview { gap: 0; }
+  .field-grid { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media(max-width:740px) {
+  .page-shell { padding: 0 20px; }
+  .site-header { height: 72px; }
+  .header-actions { gap: 8px; }
+  .local-badge { display: none; }
+  .brand { font-size: 20px; }
+  .intro { display: block; padding: 20px 0 20px; }
+  .intro h1 { font-size: clamp(33px,6vw,44px); max-width: 21ch; }
+  .intro-lead {
+    font-size: 14px;
+    max-width: 54ch;
+    margin-top: 12px;
+  }
+  .intro-art { display: none; }
+  .workspace { display: block; border-radius: 12px; }
+  .task-sidebar { padding: 16px 18px; border-radius: 11px 11px 0 0; }
+  .sidebar-heading { margin: 0 0 10px; }
+  .mode-tabs { gap: 5px; }
+  .mode-tab {
+    min-height: 64px;
+    grid-template-columns: 29px minmax(0,1fr) 12px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 11px;
+  }
+  .tab-copy strong { font-size: 13px; margin-bottom: 3px; }
+  .tab-copy small { font-size: 12px; line-height: 1.5; }
+  .tab-icon { height: 29px; width: 29px; }
+  .tab-arrow { display: block; padding: 0; }
+  .form-card {
+    padding: 23px 20px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .form-heading { margin-bottom: 21px; }
+  .form-heading h3 { font-size: 25px; }
+  .form-heading p { font-size: 12px; }
+  .dropzone { min-height: 120px; }
+  .form-actions { margin-top: 22px; padding-top: 19px; }
+  .primary-button { width: 100%; min-height: 48px; }
+  .privacy-strip { padding: 0 2px; margin-bottom: 25px; }
+  .site-footer { padding: 14px 0 18px; }
+  .packing-options { grid-template-columns: 1fr; }
+  .packing-options .choice-face { padding: 11px 13px; }
+  .choice-description { margin-top: 2px; }
+  .advanced summary>span { display: none; }
+  .result-list li { flex-wrap: wrap; }
+  .guide-dialog { padding: 24px; }
+  .header-actions .help-button { font-size: 12px; }
+}
+
+@media(max-width:380px) {
+  .page-shell { padding: 0 14px; }
+  .intro h1 { font-size: 32px; }
+  .task-sidebar { padding: 17px 14px; }
+  .form-card { padding: 22px 16px; }
+  .intro-lead { font-size: 13px; }
+  .brand { font-size: 18px; }
+  .help-button span { display: none; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * { transition: none!important; animation: none!important; }
+}
+
+.footer-primary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.footer-primary strong { color: var(--fg); font-size: 13px; }
+
+.build-info {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-done {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  padding: 10px 15px;
+  background: var(--fg);
+  color: var(--surface);
+  font-size: 14px;
+}
+
+.form-heading h3 { scroll-margin-block-start: 18px; }
+
+.dropzone:has(input:disabled) { opacity: .55; }
+
+.dropzone input:disabled { cursor: wait; }
+
+#capacity-box:not(.is-error) { color: var(--fg); }
+
+.dropzone:has(input[aria-invalid="true"]),
+.password-wrap:has(input[aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+
+.upload-note:empty { display: none; }
+
+.capability-notice {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0 0 18px;
+  color: var(--fg);
+  background: var(--bg);
+  font-size: 13px;
+}
 
 </style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Файл в картинке — на главную">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span>Файл в картинке</span>
-      </a>
-      <span class="local-badge"><span class="badge-dot" aria-hidden="true"></span> Работает без сервера</span>
-    </header>
-
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <div class="intro-copy">
-          <p class="eyebrow">Локальный сейф для файлов</p>
-          <h1 id="page-title">Спрячьте важное<br><em>в обычном PNG.</em></h1>
-          <p class="intro-lead">Выберите файл или папку, задайте пароль и скачайте картинку. Чтобы вернуть данные, откройте эту страницу снова — интернет не нужен.</p>
-          <div class="trust-line"><span class="trust-icon" aria-hidden="true">↗</span><span>Файлы и пароль остаются на вашем устройстве</span></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-grid"></div>
-          <div class="art-file"><span class="art-file-fold"></span><span class="art-file-line"></span><span class="art-file-line short"></span></div>
-          <div class="art-arrow">→</div>
-          <div class="art-picture"><span class="art-sun"></span><span class="art-hill one"></span><span class="art-hill two"></span><span class="art-lock">✦</span></div>
-          <div class="art-caption">зашифровано внутри</div>
-        </div>
-      </section>
-
-      <section class="workspace" aria-labelledby="workspace-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">Ваше действие</p><h2 id="workspace-title">Что сделать с файлом?</h2></div>
-          <span class="step-label">01 / 03</span>
-        </div>
-
-        <div class="mode-tabs" role="tablist" aria-label="Режим работы">
-          <button class="mode-tab" id="tab-hide" type="button" role="tab" aria-controls="panel-hide" aria-selected="false" tabindex="-1" data-mode="hide"><span class="tab-icon" aria-hidden="true">◈</span><span class="tab-copy"><strong>Скрыть в картинке</strong><small>Сохранить вид выбранного изображения</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-          <button class="mode-tab" id="tab-data" type="button" role="tab" aria-controls="panel-data" aria-selected="true" tabindex="0" data-mode="data"><span class="tab-icon" aria-hidden="true">▦</span><span class="tab-copy"><strong>Создать PNG с данными</strong><small>Картинка будет создана автоматически</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-          <button class="mode-tab" id="tab-extract" type="button" role="tab" aria-controls="panel-extract" aria-selected="false" tabindex="-1" data-mode="extract"><span class="tab-icon" aria-hidden="true">↙</span><span class="tab-copy"><strong>Извлечь файл</strong><small>Открыть PNG и вернуть исходный файл</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-        </div>
-
-        <div class="form-card">
+<div class="page-shell">
+<header class="site-header" data-od-id="header">
+ <a class="brand" href="index.html" aria-label="Imaginator — на главную"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Imaginator</a>
+ <div class="header-actions"><span class="local-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Файлы остаются на устройстве</span><button class="help-button" type="button" id="open-guide" data-od-id="open-guide"><span aria-hidden="true">?</span>Как это работает</button></div>
+</header>
+<main id="content">
+ <section class="intro" data-od-id="intro" aria-labelledby="page-title">
+  <div>
+   <h1 id="page-title" data-od-id="page-title">
+    <button class="title-reveal" id="title-reveal" type="button" aria-pressed="false" aria-description="Нажмите, чтобы показать или скрыть заголовок">
+     <span class="title-copy">Файл в PNG и обратно</span>
+     <canvas aria-hidden="true"></canvas>
+    </button>
+   </h1>
+   <p class="intro-lead">Защитите файл или папку паролем и сохраните в PNG. Если у вас уже есть такой PNG, извлеките из него файл.</p>
+  </div>
+  <div class="intro-art">
+   <div class="flow-preview">
+    <div class="file-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6"/><path d="M9 16h6" stroke="var(--accent)"/></svg><small>ФАЙЛ</small></div>
+    <button id="swap-preview" class="flow-arrow" type="button" aria-label="Ненадолго поменять местами значки файла и PNG">⇄</button>
+    <div class="png-symbol" aria-hidden="true"><div class="pixel-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>PNG</small></div>
+   </div>
+  </div>
+ </section>
+ <section class="workspace" data-od-id="workspace" aria-labelledby="workspace-title">
+  <aside class="task-sidebar" aria-label="Выбор задачи">
+   <h2 class="sidebar-heading" id="workspace-title" data-od-id="workspace-title">Выберите задачу</h2>
+   <div class="mode-tabs" role="tablist" aria-orientation="vertical" aria-label="Режим работы">
+    <button class="mode-tab" id="tab-data" data-od-id="mode-create" type="button" role="tab" aria-controls="panel-data" aria-selected="true" tabindex="0" data-mode="data"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8m-8 4h5m-5 4h8"/></svg></span><span class="tab-copy"><strong>Создать PNG с файлом</strong><small>Создать новую картинку для файла или папки</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-tab" id="tab-extract" data-od-id="mode-extract" type="button" role="tab" aria-controls="panel-extract" aria-selected="false" tabindex="-1" data-mode="extract"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 14v6h14v-6M12 3v12m-4-4 4 4 4-4"/></svg></span><span class="tab-copy"><strong>Извлечь файл из PNG</strong><small>Открыть полученную картинку по паролю</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+    <button class="mode-tab" id="tab-hide" data-od-id="mode-hide" type="button" role="tab" aria-controls="panel-hide" aria-selected="false" tabindex="-1" data-mode="hide"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 6-6 4 4 3-3 4 4"/></svg></span><span class="tab-copy"><strong>Скрыть в своей картинке</strong><small>Использовать свою картинку как обложку</small></span><span class="tab-arrow" aria-hidden="true">→</span></button>
+   </div>
+  </aside>
+  <div class="form-card" data-od-id="active-form">
+    <p class="capability-notice" id="capability-notice" role="status" hidden>Обработка файлов недоступна на этой странице. Откройте автономный HTML в современном браузере.</p>
           <form id="panel-hide" role="tabpanel" aria-labelledby="tab-hide" hidden novalidate>
-            <div class="form-heading"><span class="form-number">01</span><div><h3>Скрыть файл в изображении</h3><p>Внешний вид картинки почти не изменится. Нужен достаточно большой носитель.</p></div></div>
+            <div class="form-heading" data-od-id="form-heading-hide"><div><h3 id="heading-hide" tabindex="-1">Спрятать файл в своей картинке</h3><p>Добавьте файл или папку и картинку-обложку, затем задайте пароль. Внешний вид обложки почти не изменится.</p></div></div>
             <fieldset class="field choice-group source-kind" id="hide-source-kind"><legend>Что зашифровать</legend><div class="choice-options source-options">
-              <label class="choice-option"><input id="hide-source-file" type="radio" name="hide-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
-              <label class="choice-option"><input id="hide-folder-option" type="radio" name="hide-source-kind" value="folder" aria-describedby="hide-source-hint"><span class="choice-face">Папка → ZIP</span></label>
+              <label class="choice-option"><input id="hide-source-file" data-od-id="hide-source-file" type="radio" name="hide-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
+              <label class="choice-option"><input id="hide-folder-option" data-od-id="hide-folder-option" type="radio" name="hide-source-kind" value="folder" aria-describedby="hide-source-hint"><span class="choice-face">Папка → ZIP</span></label>
             </div><p class="field-hint" id="hide-source-hint" hidden>Выбор папки не поддерживается этим браузером.</p></fieldset>
             <div class="field-grid">
-              <div class="field" id="hide-file-field"><label for="hide-file">Файл для шифрования <span class="required">*</span></label><input id="hide-file" name="file" type="file" required aria-describedby="hide-file-hint hide-file-info"><p class="field-hint" id="hide-file-hint">До 10 MB. Подойдёт и пустой файл.</p><p class="file-info" id="hide-file-info"></p></div>
-              <div class="field" id="hide-folder-field" hidden><label for="hide-folder">Папка для шифрования <span class="required">*</span></label><input id="hide-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="hide-folder-hint hide-folder-info"><p class="field-hint" id="hide-folder-hint">Папка будет упакована в ZIP без сжатия. До 10 MB вместе со служебными данными ZIP. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="hide-folder-info"></p></div>
-              <div class="field"><label for="hide-cover">Изображение-носитель <span class="required">*</span></label><input id="hide-cover" name="cover" type="file" accept="image/*" required aria-describedby="hide-cover-hint hide-cover-info"><p class="field-hint" id="hide-cover-hint">PNG, JPEG или другое изображение, которое открывает браузер.</p><p class="file-info" id="hide-cover-info"></p></div>
+              <div class="field" id="hide-file-field"><label for="hide-file">Добавьте файл</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать файл</span><span class="upload-note">или перетащите сюда</span><input id="hide-file" data-od-id="hide-file" name="file" type="file" required aria-describedby="hide-file-hint hide-file-info"></div><p class="field-hint" id="hide-file-hint">Любой формат · до 10 МБ, если хватит вместимости картинки.</p><p class="file-info" id="hide-file-info"></p></div>
+              <div class="field" id="hide-folder-field" hidden><label for="hide-folder">Добавьте папку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать папку</span><span class="upload-note">Папка будет упакована в ZIP</span><input id="hide-folder" data-od-id="hide-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="hide-folder-hint hide-folder-info"></div><p class="field-hint" id="hide-folder-hint">Папка будет упакована в ZIP без сжатия. До 10 МБ вместе со служебными данными ZIP. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="hide-folder-info"></p></div>
+              <div class="field"><label for="hide-cover">Выберите картинку-обложку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать изображение</span><span class="upload-note">или перетащите сюда</span><input id="hide-cover" data-od-id="hide-cover" name="cover" type="file" accept="image/*" required aria-describedby="hide-cover-hint hide-cover-info"></div><p class="field-hint" id="hide-cover-hint">PNG, JPEG или другое изображение, которое открывает браузер.</p><p class="file-info" id="hide-cover-info"></p></div>
             </div>
-            <div class="capacity-box" id="capacity-box"><span class="capacity-symbol" aria-hidden="true">▧</span><span id="capacity-text">Выберите изображение, чтобы узнать его вместимость.</span></div>
-            <div class="field password-field"><label for="hide-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="hide-password" name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="hide-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Зашифровать и создать PNG <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+            <div class="capacity-box" id="capacity-box"><span id="capacity-text">Выберите изображение, чтобы узнать его вместимость.</span></div>
+            <div class="field password-field"><label for="hide-password">Придумайте пароль</label><div class="password-wrap"><input id="hide-password" data-od-id="hide-password" name="password" type="password" placeholder="Пароль для защиты файла" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="hide-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-hide" type="submit">Создать зашифрованный PNG <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result" hidden><span class="result-icon" aria-hidden="true">✓</span><div><strong>PNG готов</strong><p>Скачайте картинку и храните её без редактирования.</p></div><a class="download-link" href="#" download>Скачать PNG <span aria-hidden="true">↓</span></a></div>
           </form>
 
           <form id="panel-data" role="tabpanel" aria-labelledby="tab-data" novalidate>
-            <div class="form-heading"><span class="form-number">02</span><div><h3>Создать картинку с данными</h3><p>Создайте один PNG или разделите файл на несколько картинок.</p></div></div>
+            <div class="form-heading" data-od-id="form-heading-data"><div><h3 id="heading-data" tabindex="-1">Зашифровать файл в PNG</h3><p>Добавьте файл или папку, задайте пароль и скачайте готовый PNG.</p></div></div>
             <fieldset class="field choice-group source-kind" id="data-source-kind"><legend>Что зашифровать</legend><div class="choice-options source-options">
-              <label class="choice-option"><input id="data-source-file" type="radio" name="data-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
-              <label class="choice-option"><input id="data-folder-option" type="radio" name="data-source-kind" value="folder" aria-describedby="data-source-hint"><span class="choice-face">Папка → ZIP</span></label>
+              <label class="choice-option"><input id="data-source-file" data-od-id="data-source-file" type="radio" name="data-source-kind" value="file" checked><span class="choice-face">Файл</span></label>
+              <label class="choice-option"><input id="data-folder-option" data-od-id="data-folder-option" type="radio" name="data-source-kind" value="folder" aria-describedby="data-source-hint"><span class="choice-face">Папка → ZIP</span></label>
             </div><p class="field-hint" id="data-source-hint" hidden>Выбор папки не поддерживается этим браузером.</p></fieldset>
-            <div class="field" id="data-file-field"><label for="data-file">Файл для шифрования <span class="required">*</span></label><input id="data-file" name="file" type="file" required aria-describedby="data-file-hint data-file-info"><p class="field-hint" id="data-file-hint">До 512 MB на файл. До 64 MB исходных данных в одном PNG.</p><p class="file-info" id="data-file-info"></p></div>
-            <div class="field" id="data-folder-field" hidden><label for="data-folder">Папка для шифрования <span class="required">*</span></label><input id="data-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="data-folder-hint data-folder-info"><p class="field-hint" id="data-folder-hint">Папка будет упакована в ZIP без сжатия. До 512 MB вместе со служебными данными ZIP; до 64 MB в одном PNG. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="data-folder-info"></p></div>
-            <fieldset class="field choice-group packing-kind" id="data-split-mode" aria-describedby="data-split-hint"><legend>Способ упаковки</legend><div class="choice-options packing-options">
-              <label class="choice-option"><input id="data-pack-single" type="radio" name="data-split-mode" value="single" checked><span class="choice-face"><strong>Один PNG</strong><span class="choice-description">Весь файл в одной картинке</span></span></label>
-              <label class="choice-option"><input id="data-pack-count" type="radio" name="data-split-mode" value="count"><span class="choice-face"><strong>По количеству частей</strong><span class="choice-description">Задайте, сколько PNG создать</span></span></label>
-              <label class="choice-option"><input id="data-pack-size" type="radio" name="data-split-mode" value="size"><span class="choice-face"><strong>По размеру части</strong><span class="choice-description">Задайте объём данных в PNG</span></span></label>
+            <div class="field" id="data-file-field"><label for="data-file">Добавьте файл</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать файл</span><span class="upload-note">или перетащите сюда</span><input id="data-file" data-od-id="data-file" name="file" type="file" required aria-describedby="data-file-hint data-file-info"></div><p class="field-hint" id="data-file-hint">Любой формат · до 64 МБ в одном PNG. Большой файл можно разделить ниже.</p><p class="file-info" id="data-file-info"></p></div>
+            <div class="field" id="data-folder-field" hidden><label for="data-folder">Добавьте папку</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать папку</span><span class="upload-note">Папка будет упакована в ZIP</span><input id="data-folder" data-od-id="data-folder" name="folder" type="file" webkitdirectory multiple disabled aria-describedby="data-folder-hint data-folder-info"></div><p class="field-hint" id="data-folder-hint">Папка будет упакована в ZIP без сжатия. До 512 MB вместе со служебными данными ZIP; до 64 MB в одном PNG. Пустые папки не сохраняются. После извлечения скачивается ZIP.</p><p class="file-info" id="data-folder-info"></p></div>
+            <details class="advanced" id="packing-details" data-od-id="packing-details">
+              <summary>Разбивка на несколько PNG <span>До 512 МБ</span></summary>
+              <div class="advanced-content">
+                <fieldset class="field choice-group packing-kind" id="data-split-mode" aria-describedby="data-split-hint"><legend>Способ упаковки</legend><div class="choice-options packing-options">
+              <label class="choice-option"><input id="data-pack-single" data-od-id="data-pack-single" type="radio" name="data-split-mode" value="single" checked><span class="choice-face"><strong>Один PNG</strong><span class="choice-description">Весь файл в одной картинке</span></span></label>
+              <label class="choice-option"><input id="data-pack-count" data-od-id="data-pack-count" type="radio" name="data-split-mode" value="count"><span class="choice-face"><strong>По количеству частей</strong><span class="choice-description">Задайте, сколько PNG создать</span></span></label>
+              <label class="choice-option"><input id="data-pack-size" data-od-id="data-pack-size" type="radio" name="data-split-mode" value="size"><span class="choice-face"><strong>По размеру части</strong><span class="choice-description">Задайте объём данных в PNG</span></span></label>
             </div></fieldset>
             <div class="split-settings">
-              <div class="field" id="data-count-field" hidden><label for="data-part-count">Количество частей</label><input id="data-part-count" type="number" min="1" max="1000" step="1" value="4" disabled aria-describedby="data-split-summary"></div>
-              <div class="field" id="data-size-field" hidden><label for="data-part-size">Размер исходных данных в части</label><div class="part-size-inputs"><input id="data-part-size" type="text" inputmode="decimal" value="10" disabled aria-describedby="data-split-hint data-split-summary"><select id="data-part-unit" aria-label="Единица размера части" disabled><option value="KiB">kB</option><option value="MiB" selected>MB</option></select></div></div>
+              <div class="field" id="data-count-field" hidden><label for="data-part-count">Количество частей</label><input id="data-part-count" data-od-id="data-part-count" type="number" min="1" max="1000" step="1" value="4" disabled aria-describedby="data-split-summary"></div>
+              <div class="field" id="data-size-field" hidden><label for="data-part-size">Размер исходных данных в части</label><div class="part-size-inputs"><input id="data-part-size" data-od-id="data-part-size" type="text" inputmode="decimal" value="10" disabled aria-describedby="data-split-hint data-split-summary"><select id="data-part-unit" data-od-id="data-part-unit" aria-label="Единица размера части" disabled><option value="KiB">kB</option><option value="MiB" selected>MB</option></select></div></div>
             </div>
             <p class="field-hint" id="data-split-hint">Размер относится к исходным данным: готовые PNG будут больше. 1 kB = 1024 байта, 1 MB = 1024 × 1024 байт. Максимум 1000 частей.</p>
             <p class="split-summary" id="data-split-summary" role="status" aria-live="polite">Выберите файл, чтобы увидеть расчёт частей.</p>
-            <div class="field password-field"><label for="data-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="data-password" name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="data-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Зашифровать и создать PNG <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+              </div>
+            </details>
+            <div class="field password-field"><label for="data-password">Придумайте пароль</label><div class="password-wrap"><input id="data-password" data-od-id="data-password" name="password" type="password" placeholder="Пароль для защиты файла" autocomplete="new-password" required><button class="password-toggle" type="button" aria-controls="data-password" aria-label="Показать пароль">Показать</button></div><p class="field-hint">Сохраните пароль: без него восстановить файл нельзя.</p></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-data" type="submit">Создать зашифрованный PNG <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result result-multiple" hidden><div class="result-heading"><span class="result-icon" aria-hidden="true">✓</span><div><strong>PNG готовы</strong><p>Скачайте все части. Для восстановления понадобится полный набор.</p></div></div><ul class="result-list" id="data-results" aria-label="PNG для скачивания"></ul></div>
           </form>
 
           <form id="panel-extract" role="tabpanel" aria-labelledby="tab-extract" hidden novalidate>
-            <div class="form-heading"><span class="form-number">03</span><div><h3>Вернуть исходный файл</h3><p>Выберите все части набора или один прежний PNG и введите пароль.</p></div></div>
-            <div class="field"><label for="extract-image">Зашифрованные PNG <span class="required">*</span></label><input id="extract-image" name="image" type="file" accept="image/png,.png" multiple required aria-describedby="extract-image-hint extract-image-info"><p class="field-hint" id="extract-image-hint">Выберите полный набор в одной операции. Порядок не важен. PNG должны быть оригинальными: без пересохранения или изменения размера.</p><p class="file-info" id="extract-image-info"></p></div>
-            <div class="field password-field"><label for="extract-password">Пароль <span class="required">*</span></label><div class="password-wrap"><input id="extract-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-controls="extract-password" aria-label="Показать пароль">Показать</button></div></div>
-            <div class="form-actions"><button class="primary-button" type="submit">Извлечь файл <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+            <div class="form-heading" data-od-id="form-heading-extract"><div><h3 id="heading-extract" tabindex="-1">Извлечь файл из PNG</h3><p>Добавьте полученные PNG, введите пароль и скачайте исходный файл.</p></div></div>
+            <div class="field"><label for="extract-image">Добавьте полученные PNG</label><div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span class="upload-title">Выбрать PNG</span><span class="upload-note">или перетащите все части набора</span><input id="extract-image" data-od-id="extract-image" name="image" type="file" accept="image/png,.png" multiple required aria-describedby="extract-image-hint extract-image-info"></div><p class="field-hint" id="extract-image-hint">Выберите полный набор в одной операции. Порядок не важен. PNG должны быть оригинальными: без пересохранения или изменения размера.</p><p class="file-info" id="extract-image-info"></p></div>
+            <div class="field password-field"><label for="extract-password">Введите пароль от файла</label><div class="password-wrap"><input id="extract-password" data-od-id="extract-password" name="password" type="password" placeholder="Пароль от отправителя" autocomplete="current-password" required><button class="password-toggle" type="button" aria-controls="extract-password" aria-label="Показать пароль">Показать</button></div></div>
+            <div class="form-actions"><button class="primary-button" data-od-id="submit-extract" type="submit">Извлечь исходный файл <span aria-hidden="true">→</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
             <div class="result" hidden><span class="result-icon" aria-hidden="true">✓</span><div><strong>Файл восстановлен</strong><p class="result-detail"></p></div><a class="download-link" href="#" download>Скачать файл <span aria-hidden="true">↓</span></a></div>
           </form>
-        </div>
-      </section>
-
-      <aside class="notes" aria-label="Полезно знать"><div><span class="note-number">01</span><h2>Всё остаётся у вас</h2><p>Шифрование и работа с картинкой выполняются в этом браузере. Файлы никуда не отправляются.</p></div><div><span class="note-number">02</span><h2>Берегите оригинал</h2><p>Для извлечения нужен скачанный PNG без обработки редактором или преобразования в JPEG.</p></div><div><span class="note-number">03</span><h2>Не теряйте пароль</h2><p>Приложение его не хранит. Если пароль забыт, восстановить содержимое невозможно.</p></div></aside>
-    </main>
-    <footer class="site-footer">
-      <div class="footer-primary"><span class="footer-brand">Файл в картинке</span><span class="footer-description">Локальное приложение · файлы остаются у вас</span></div>
+  </div>
+ </section>
+ <aside class="privacy-strip" data-od-id="privacy" aria-label="Что важно знать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg><p><strong>Всё происходит в вашем браузере.</strong> Файлы и пароль никуда не отправляются. Сохраните пароль и оригинальный PNG: без них вернуть файл не получится.</p></aside>
+</main>
+<footer class="site-footer" data-od-id="footer">
+  <div class="footer-primary"><strong>Imaginator</strong><span>Файл в картинке</span></div>
       <div class="build-info" aria-label="Версия приложения">
-        <time datetime="2026-10-01" title="Дата создания HTML">01.10.2026</time>
+        <time datetime="2026-12-14" title="Дата создания HTML">14.12.2026</time>
         <span aria-hidden="true">·</span>
-        <code title="Коммит исходников на момент сборки">f82a1a0</code>
+        <code title="Коммит исходников на момент сборки">d696e3e</code>
       </div>
       <div class="footer-contact-row"><a class="footer-contact" href="https://t.me/azazaaat" target="_blank" rel="noopener noreferrer" aria-label="Telegram: @azazaaat">@azazaaat</a></div>
-    </footer>
-  </div>
+</footer>
+</div>
+<dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-top"><h2 id="guide-title">Как передать файл</h2><button class="close-guide" type="button" aria-label="Закрыть памятку">×</button></div><ol><li><strong>Создайте PNG с файлом.</strong><br>Выберите файл или папку, придумайте пароль и скачайте все полученные картинки.</li><li><strong>Отправьте PNG как файл.</strong><br>Не отправляйте как фото со сжатием, не редактируйте и не меняйте размер. Пароль передайте отдельно.</li><li><strong>Получатель извлечёт файл здесь.</strong><br>Нужно выбрать «Извлечь файл из PNG», добавить все части и ввести пароль. Для папки восстановится ZIP-архив.</li></ol><p>Интернет для шифрования и извлечения не нужен. Можно сохранить эту HTML-страницу и пользоваться ей на устройстве. Пароль не сохраняется и не восстанавливается.</p><button class="close-guide guide-done" type="button">Понятно</button></dialog>
   <script>
 (function (root) {
   'use strict';
@@ -680,10 +1694,12 @@
 
   const MAX_FILE_SIZE = 10 * 1024 * 1024;
   const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
-  const modes = ['hide', 'data', 'extract'];
+  const modes = ['data', 'extract', 'hide'];
   const tabs = modes.map((mode) => document.getElementById(`tab-${mode}`));
   const forms = Object.fromEntries(modes.map((mode) => [mode, document.getElementById(`panel-${mode}`)]));
   const downloadUrls = new Map();
+  const uploadDefaults = new Map();
+  const canProcessFiles = availableApis();
   let busy = false;
   let capacityRequest = 0;
 
@@ -771,6 +1787,7 @@
     try {
       const file = sourceInfo('data');
       if (!file) { node.textContent = 'Выберите файл или папку, чтобы увидеть расчёт частей.'; return; }
+      if (file.size > FileParts.MAX_PART_SIZE) document.getElementById('packing-details').open = true;
       const options = readSplitOptions(), parts = FileParts.planParts(file.size, options);
       const min = Math.min(...parts.map(p=>p.length)), max = Math.max(...parts.map(p=>p.length));
       const size = min === max ? formatSize(max) : `${formatSize(min)}–${formatSize(max)}`;
@@ -1090,10 +2107,274 @@
     }
   }
 
+  function shimmerStepMs() {
+    return 1750 + Math.random() * 1875;
+  }
+
+  function smoothStep(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  function setupTitleReveal() {
+    const button = document.getElementById('title-reveal');
+    if (!window.requestAnimationFrame) return;
+    const copy = button.querySelector('.title-copy');
+    const canvas = button.querySelector('canvas');
+    const context = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pixels = [];
+    const stepsPerColor = 64;
+    let size, background, palette, frame, timer, shimmer;
+    let progress = 0;
+    let inView = false;
+
+    function edgeDepth(column, row, columns, rows) {
+      const x = Math.min(column, columns - 1 - column);
+      const y = Math.min(row, rows - 1 - row);
+      const radius = 3.5;
+      if (x >= radius || y >= radius) return Math.min(x, y);
+      return radius - Math.hypot(radius - x, radius - y);
+    }
+
+    function layoutPixels() {
+      const bounds = copy.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * scale);
+      canvas.height = Math.round(bounds.height * scale);
+      context.scale(scale, scale);
+      const style = getComputedStyle(copy);
+      size = parseFloat(style.lineHeight) / 8;
+      background = style.getPropertyValue('--bg');
+      const colors = [style.color, style.getPropertyValue('--accent'), style.getPropertyValue('--secondary')];
+      // Cache the transitions between the three theme colors, including the wraparound.
+      palette = colors.flatMap((color, index) => {
+        const next = colors[(index + 1) % colors.length];
+        return Array.from({length: stepsPerColor}, (_, step) => {
+          const phase = step / stepsPerColor;
+          const mix = smoothStep(phase) * 100;
+          return {
+            color: `color-mix(in srgb, ${color}, ${next} ${mix}%)`,
+            // Fade each tile down between colors and back up at the next shade.
+            intensity: .62 + .38 * Math.cos(2 * Math.PI * phase)
+          };
+        });
+      });
+
+      pixels.length = 0;
+      const text = document.createRange();
+      text.selectNodeContents(copy);
+      const lines = Array.from(text.getClientRects());
+      for (const [index, rect] of lines.entries()) {
+        const first = index === 0;
+        const rows = (first ? 9 : 8) + (index === lines.length - 1 ? 2 : 0);
+        const columns = Math.round(rect.width / size) + 4;
+        const left = rect.left - bounds.left + (rect.width - columns * size) / 2;
+        const top = rect.top - bounds.top + rect.height / 2 - (first ? 5 : 4) * size;
+        for (let column = 0; column < columns; column++) {
+          for (let row = 0; row < rows; row++) {
+            const depth = edgeDepth(column, row, columns, rows);
+            if (Math.random() > .2 + depth * .35) continue;
+            const x = left + column * size;
+            const y = top + row * size;
+            const strength = Math.min(1, .52 + depth * .24);
+            const side = (size - 1) * (.5 + strength * .5);
+            const inset = (size - 1 - side) / 2;
+            const tile = new Path2D();
+            if (tile.roundRect) tile.roundRect(x + inset, y + inset, side, side, side * .18);
+            else tile.rect(x + inset, y + inset, side, side);
+            pixels.push({
+              x, y, tile,
+              phase: Math.random() * palette.length,
+              speed: stepsPerColor / shimmerStepMs(),
+              opacity: (.42 + Math.random() * .26) * strength,
+              start: Math.random() * .6
+            });
+          }
+        }
+      }
+      paint(progress);
+    }
+
+    function paint(value) {
+      if (progress !== value) {
+        progress = value;
+        copy.style.setProperty('--title-opacity', smoothStep(value));
+      }
+      if (!context) return;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (value === 1) return;
+      const time = reducedMotion.matches ? 0 : performance.now();
+      for (const pixel of pixels) {
+        const coverage = 1 - smoothStep((value - pixel.start) / .4);
+        if (!coverage) continue;
+        // Reveal the part of the glyph under each tile as that tile dissolves.
+        if (value > 0) {
+          context.fillStyle = background;
+          context.globalAlpha = coverage;
+          context.fillRect(pixel.x, pixel.y, size, size);
+        }
+        const shade = palette[Math.floor(pixel.phase + time * pixel.speed) % palette.length];
+        context.fillStyle = shade.color;
+        context.globalAlpha = pixel.opacity * shade.intensity * coverage;
+        context.fill(pixel.tile);
+      }
+    }
+
+    function syncShimmer() {
+      clearInterval(shimmer);
+      if (!inView || document.hidden || reducedMotion.matches) return;
+      shimmer = setInterval(() => {
+        if (progress === 0) paint(0);
+      }, 50);
+    }
+
+    function clearPeek() {
+      button.classList.remove('is-peeking');
+    }
+
+    function dissolve(show, immediate = false) {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      button.setAttribute('aria-pressed', String(show));
+      const from = progress;
+      const target = show ? 1 : 0;
+      const start = performance.now();
+      const duration = immediate || reducedMotion.matches ? 0 : 850 * Math.abs(target - from);
+      if (!show) {
+        clearPeek();
+        returnIntroCards(duration);
+      }
+      function update() {
+        const fraction = reducedMotion.matches || duration === 0
+          ? 1 : Math.min(1, (performance.now() - start) / duration);
+        paint(from + (target - from) * fraction);
+        if (fraction < 1) frame = requestAnimationFrame(update);
+        else if (show) timer = setTimeout(() => dissolve(false), 1000);
+      }
+      update();
+    }
+
+    if (context) {
+      new ResizeObserver(layoutPixels).observe(copy);
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncShimmer();
+      }).observe(button);
+      reducedMotion.addEventListener('change', syncShimmer);
+    }
+    button.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      button.style.setProperty('--peek-center', `${event.offsetX}px ${event.offsetY}px`);
+      button.classList.add('is-peeking');
+    });
+    button.addEventListener('pointerleave', clearPeek);
+    button.addEventListener('pointercancel', clearPeek);
+    window.addEventListener('blur', clearPeek);
+    window.addEventListener('scroll', clearPeek);
+    button.addEventListener('click', () => {
+      dissolve(button.getAttribute('aria-pressed') !== 'true');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) dissolve(false, true);
+      syncShimmer();
+    });
+    if (!document.hidden) timer = setTimeout(() => dissolve(true), 350);
+  }
+
+  const swapButton = document.getElementById('swap-preview');
+  const introCards = [];
+  let initialSwap;
+
+  function returnIntroCards(duration) {
+    clearTimeout(initialSwap);
+    for (const animation of introCards.splice(0)) {
+      if (!duration || !animation.currentTime) {
+        animation.cancel();
+        continue;
+      }
+      // Match the title's closing time, even if it was closed early.
+      animation.playbackRate = -animation.currentTime / duration;
+      animation.play();
+    }
+  }
+
+  function swapPreview(intro = false) {
+    const preview = swapButton.parentElement;
+    const file = preview.querySelector('.file-symbol');
+    const png = preview.querySelector('.png-symbol');
+    if (file.getAnimations().length) return;
+
+    const distance = png.offsetLeft + png.offsetWidth / 2 - file.offsetLeft - file.offsetWidth / 2;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const [card, direction] of [[file, 1], [png, -1]]) {
+      const end = {transform: `translateX(${direction * distance}px) rotate(${direction * 7}deg)`};
+      if (reducedMotion) {
+        card.animate([end, end], {duration: 500});
+        continue;
+      }
+
+      // Opposite halves of an ellipse keep both cards clear of the arrows.
+      const frames = Array.from({length: 17}, (_, i) => {
+        const progress = i / 16;
+        const angle = Math.PI * smoothStep(progress);
+        const lift = Math.sin(angle);
+        const x = direction * distance * (1 - Math.cos(angle)) / 2;
+        const y = -direction * 42 * lift;
+        const tilt = -direction * 7 * Math.cos(angle);
+        return {
+          transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 - .34 * lift})`,
+          offset: intro ? progress : .78 * progress
+        };
+      });
+      if (intro) {
+        introCards.push(card.animate(frames, {duration: 585, fill: 'forwards'}));
+      } else {
+        frames.push(end);
+        card.animate(frames, {duration: 750, iterations: 2, direction: 'alternate'});
+      }
+    }
+  }
+
+  if (swapButton.animate) {
+    initialSwap = setTimeout(() => {
+      if (document.hidden || !swapButton.offsetWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      swapPreview(true);
+    }, 250);
+  }
+  swapButton.addEventListener('click', () => {
+    clearTimeout(initialSwap);
+    swapPreview();
+  });
+
+  const guide = document.getElementById('guide-dialog');
+  document.getElementById('open-guide').addEventListener('click', () => guide.showModal());
+  guide.querySelectorAll('.close-guide').forEach(button => button.addEventListener('click', () => guide.close()));
+  guide.addEventListener('click', (event) => {
+    if (event.target !== guide) return;
+    const rect = guide.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) guide.close();
+  });
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateMode(modes[index]));
+    tab.addEventListener('click', (event) => {
+      if (busy) return;
+      const mode = modes[index];
+      activateMode(mode);
+      if (event.detail > 0 && window.matchMedia('(max-width: 740px)').matches) {
+        const heading = document.getElementById(`heading-${mode}`);
+        heading.focus({preventScroll: true});
+        const top = heading.getBoundingClientRect().top + window.scrollY - 18;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top, behavior: reducedMotion ? 'instant' : 'smooth'});
+      }
+    });
     tab.addEventListener('keydown', (event) => {
-      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      const next = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+      const previous = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
+      const step = Number(next) - Number(previous);
       if (step) {
         event.preventDefault();
         activateMode(modes[(index + step + modes.length) % modes.length], true);
@@ -1115,8 +2396,43 @@
     });
   });
 
+  function paintUpload(input) {
+    const {zone, title, note, startTitle, startNote} = uploadDefaults.get(input);
+    const picked = input.files.length > 0;
+    zone.classList.toggle('picked', picked);
+    title.textContent = picked ? 'Заменить выбранное' : startTitle;
+    note.textContent = picked ? '' : startNote;
+  }
+
   document.querySelectorAll('input[type=file]').forEach((input) => {
+    const zone = input.closest('.dropzone');
+    const title = zone.querySelector('.upload-title');
+    const note = zone.querySelector('.upload-note');
+    uploadDefaults.set(input, {zone, title, note, startTitle: title.textContent, startNote: note.textContent});
+    const canDrop = () => !input.disabled && input.getAttribute('webkitdirectory') === null;
+    zone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (canDrop()) zone.classList.add('dragging');
+    });
+    zone.addEventListener('dragleave', (event) => {
+      if (!zone.contains(event.relatedTarget)) zone.classList.remove('dragging');
+    });
+    zone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      zone.classList.remove('dragging');
+      if (!canDrop() || !event.dataTransfer.files.length) return;
+      const files = event.dataTransfer.files;
+      if (input.getAttribute('multiple') === null && files.length > 1) {
+        setStatus(input.closest('form'), 'Выберите один файл. Для нескольких файлов используйте папку.', true);
+        return;
+      }
+      input.files = files;
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+
     input.addEventListener('change', () => {
+      input.removeAttribute('aria-invalid');
+      paintUpload(input);
       const form = input.closest('form');
       clearResult(form);
       setStatus(form, '');
@@ -1137,6 +2453,7 @@
   });
   document.querySelectorAll('input[type=password]').forEach((input) => {
     input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
       clearResult(input.closest('form'));
       setStatus(input.closest('form'), '');
     });
@@ -1164,8 +2481,11 @@
       clearResult(forms[mode]);
       setStatus(forms[mode], '');
       for (const kind of ['file', 'folder']) {
-        document.getElementById(`${mode}-${kind}`).value = '';
-        document.getElementById(`${mode}-${kind}-info`).textContent = '';
+        const input = document.getElementById(`${mode}-${kind}`);
+        input.value = '';
+        input.removeAttribute('aria-invalid');
+        paintUpload(input);
+        document.getElementById(`${input.id}-info`).textContent = '';
       }
       syncSourceFields();
       if (mode === 'data') updateSplitPreview();
@@ -1174,19 +2494,51 @@
   }
   syncSourceFields();
   updateSplitPreview();
+  const missingFileMessage = {
+    'hide-file': 'Выберите файл.',
+    'hide-folder': 'Выберите папку с файлами.',
+    'hide-cover': 'Выберите картинку-обложку.',
+    'data-file': 'Выберите файл.',
+    'data-folder': 'Выберите папку с файлами.',
+    'extract-image': 'Выберите PNG с зашифрованным файлом.'
+  };
+
   modes.forEach((mode) => forms[mode].addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !canProcessFiles) return;
+    const form = forms[mode];
+    const missingFile = Array.from(form.querySelectorAll('input[type=file]'))
+      .find(input => !input.disabled && input.files.length === 0);
+    const password = document.getElementById(`${mode}-password`);
+    const missing = missingFile || (!password.value.trim() ? password : null);
+    if (missing) {
+      clearResult(form);
+      const message = missingFile ? missingFileMessage[missing.id]
+        : mode === 'extract' ? 'Введите пароль от файла.' : 'Придумайте пароль для защиты файла.';
+      setStatus(form, message, true);
+      missing.setAttribute('aria-invalid', 'true');
+      missing.focus();
+      return;
+    }
     setBusy(true);
     try { await perform(mode); }
     finally { setBusy(false); }
   }));
 
-  if (!availableApis()) {
-    document.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
-    setStatus(forms.hide, 'Этот браузер не поддерживает необходимые функции: Web Crypto, File API или Canvas. Откройте страницу в современном браузере.', true);
+  if (!canProcessFiles) {
+    for (const form of Object.values(forms)) {
+      form.querySelectorAll('input, button, select').forEach((control) => { control.disabled = true; });
+    }
+    document.getElementById('capability-notice').hidden = false;
   }
   window.addEventListener('beforeunload', () => downloadUrls.forEach(urls => urls.forEach(url => URL.revokeObjectURL(url))));
+
+  for (const tile of document.querySelectorAll('.pixel-grid i')) {
+    const duration = 3 * shimmerStepMs();
+    tile.style.animationDuration = `${duration}ms`;
+    tile.style.animationDelay = `${-Math.random() * duration}ms`;
+  }
+  setupTitleReveal();
 })();
 
 </script>
